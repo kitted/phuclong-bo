@@ -18,7 +18,7 @@ import SoftBox from "components/SoftBox";
 import SoftButton from "components/SoftButton";
 import SoftInput from "components/SoftInput";
 import SoftTypography from "components/SoftTypography";
-import { InvoiceService, TruckService } from "services/warehouseService";
+import { InvoiceService, ProductService, TruckService } from "services/warehouseService";
 import InventoryService from "services/inventoryService";
 import { createExcelFile, downloadBlob } from "utils/excel";
 import { toast } from "react-toastify";
@@ -1509,6 +1509,11 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
   const [stockCheckMode, setStockCheckMode] = useState("DIRECT");
   const [directCounts, setDirectCounts] = useState({});
   const [directNotes, setDirectNotes] = useState({});
+  const [directAddedProducts, setDirectAddedProducts] = useState([]);
+  const [directProductPickerOpen, setDirectProductPickerOpen] = useState(false);
+  const [directProductOptions, setDirectProductOptions] = useState([]);
+  const [directProductSearch, setDirectProductSearch] = useState("");
+  const [directProductLoading, setDirectProductLoading] = useState(false);
   const [directSearch, setDirectSearch] = useState("");
   const [directFilter, setDirectFilter] = useState("ALL");
   const [directDraftTruckId, setDirectDraftTruckId] = useState("");
@@ -1550,6 +1555,9 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
     setStockCheckFilter("ALL");
     setSelectedStockDeleteIds([]);
     setStockCheckMode("DIRECT");
+    setDirectProductPickerOpen(false);
+    setDirectProductOptions([]);
+    setDirectProductSearch("");
     setDirectSearch("");
     setDirectFilter("ALL");
     setDirectDraftTruckId("");
@@ -1567,9 +1575,13 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
       );
       setDirectCounts(saved.counts && typeof saved.counts === "object" ? saved.counts : {});
       setDirectNotes(saved.notes && typeof saved.notes === "object" ? saved.notes : {});
+      setDirectAddedProducts(
+        Array.isArray(saved.addedProducts) ? saved.addedProducts.filter((item) => item?.code) : []
+      );
     } catch {
       setDirectCounts({});
       setDirectNotes({});
+      setDirectAddedProducts([]);
     }
     setDirectDraftTruckId(String(getId(truck)));
     setLoading(true);
@@ -1615,10 +1627,33 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
       JSON.stringify({
         counts: directCounts,
         notes: directNotes,
+        addedProducts: directAddedProducts,
         savedAt: new Date().toISOString(),
       })
     );
-  }, [truck, directCounts, directNotes, directDraftTruckId]);
+  }, [truck, directCounts, directNotes, directAddedProducts, directDraftTruckId]);
+
+  useEffect(() => {
+    if (!truck || !directProductPickerOpen) return undefined;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      setDirectProductLoading(true);
+      ProductService.getAll({
+        search: directProductSearch.trim() || undefined,
+        page: 1,
+        limit: 30,
+      })
+        .then((response) => active && setDirectProductOptions(listOf(response)))
+        .catch((error) => {
+          if (active) toast.error(apiError(error, "Không thể tải danh mục sản phẩm"));
+        })
+        .finally(() => active && setDirectProductLoading(false));
+    }, directProductSearch ? 300 : 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [truck, directProductPickerOpen, directProductSearch]);
 
   useEffect(() => {
     if (!truck || !isAdmin || detailTab !== 3 || stockCheckMode !== "BACKUPS") return undefined;
@@ -2141,7 +2176,7 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
       pages.length > 1 ? `Đang tải ${pages.length} ảnh báo cáo` : "Đã tải ảnh báo cáo"
     );
   };
-  const directStockRows = inventory.map((item, index) => {
+  const truckDirectStockRows = inventory.map((item, index) => {
     const product = productDetail(item);
     const code =
       product.code === "—"
@@ -2169,8 +2204,35 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
       actualQuantity,
       differenceQuantity,
       note: directNotes[key] || "",
+      productId: productIdOf(item),
+      isAdded: false,
     };
   });
+  const addedDirectStockRows = directAddedProducts.map((product) => {
+    const code = String(product.code || "")
+      .trim()
+      .toUpperCase();
+    const rawActual = Object.prototype.hasOwnProperty.call(directCounts, code)
+      ? directCounts[code]
+      : "";
+    const actualQuantity = rawActual === "" ? null : Number(rawActual);
+    return {
+      key: code,
+      code,
+      name: product.name || "Sản phẩm",
+      barcode: product.barcode || "",
+      unit: product.unit || "—",
+      systemQuantity: 0,
+      rawActual,
+      actualQuantity,
+      differenceQuantity:
+        actualQuantity === null || Number.isNaN(actualQuantity) ? null : actualQuantity,
+      note: directNotes[code] || "",
+      productId: product.id || product._id,
+      isAdded: true,
+    };
+  });
+  const directStockRows = [...truckDirectStockRows, ...addedDirectStockRows];
   const directCountedProducts = directStockRows.filter(
     (item) => item.rawActual !== "" && Number.isInteger(item.actualQuantity)
   ).length;
@@ -2194,6 +2256,57 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
     }
     return true;
   });
+  const addDirectStockProduct = (product) => {
+    const code = String(product?.code || "")
+      .trim()
+      .toUpperCase();
+    const productId = getId(product);
+    if (!code) {
+      toast.error("Sản phẩm phải có mã để thêm vào phiếu kiểm hàng");
+      return;
+    }
+    const alreadyIncluded = directStockRows.some(
+      (item) =>
+        item.code === code ||
+        (productId && item.productId && String(item.productId) === String(productId))
+    );
+    if (alreadyIncluded) {
+      toast.info("Sản phẩm này đã có trong danh sách kiểm hàng");
+      return;
+    }
+    setDirectAddedProducts((current) => [
+      ...current,
+      {
+        id: productId,
+        code,
+        name: product.name || product.productName || "Sản phẩm",
+        barcode: product.barcode || "",
+        unit: product.unit || "—",
+      },
+    ]);
+    setDirectProductSearch("");
+    setDirectSearch("");
+    setDirectFilter("ALL");
+    toast.success("Đã thêm sản phẩm ngoài danh mục xe; hãy nhập số lượng thực tế");
+  };
+  const removeDirectStockProduct = (item) => {
+    if (
+      (item.rawActual !== "" || item.note) &&
+      !window.confirm(`Xóa ${item.name} khỏi danh sách kiểm hàng?`)
+    )
+      return;
+    setDirectAddedProducts((current) => current.filter((product) => product.code !== item.code));
+    setDirectCounts((current) => {
+      const next = { ...current };
+      delete next[item.key];
+      return next;
+    });
+    setDirectNotes((current) => {
+      const next = { ...current };
+      delete next[item.key];
+      return next;
+    });
+  };
   const selectedSalesRange =
     salesPeriod === "DAY"
       ? { from: salesDate, to: salesDate }
@@ -2319,6 +2432,9 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
       return;
     setDirectCounts({});
     setDirectNotes({});
+    setDirectAddedProducts([]);
+    setDirectProductPickerOpen(false);
+    setDirectProductSearch("");
     setStockCheckResult(null);
     localStorage.removeItem(`truck-stock-check-draft-${getId(truck)}`);
   };
@@ -2441,6 +2557,9 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
         localStorage.removeItem(`truck-stock-check-draft-${getId(truck)}`);
         setDirectCounts({});
         setDirectNotes({});
+        setDirectAddedProducts([]);
+        setDirectProductPickerOpen(false);
+        setDirectProductSearch("");
       }
       await refreshTruckInventory();
       setInventoryBackupPage(1);
@@ -3878,6 +3997,15 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                     <SoftBox display="flex" gap={1} mb={1.25} flexWrap="wrap">
                       <SoftButton
                         size="small"
+                        variant="gradient"
+                        color="info"
+                        startIcon={<Icon>add_box</Icon>}
+                        onClick={() => setDirectProductPickerOpen((current) => !current)}
+                      >
+                        Thêm sản phẩm
+                      </SoftButton>
+                      <SoftButton
+                        size="small"
                         variant="outlined"
                         color="success"
                         startIcon={<Icon>done_all</Icon>}
@@ -3890,13 +4018,16 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                             return;
                           setDirectCounts((current) => ({
                             ...directStockRows.reduce(
-                              (result, item) => ({
-                                ...result,
-                                [item.key]:
-                                  current[item.key] === undefined || current[item.key] === ""
-                                    ? item.systemQuantity
-                                    : current[item.key],
-                              }),
+                              (result, item) =>
+                                item.isAdded
+                                  ? result
+                                  : {
+                                      ...result,
+                                      [item.key]:
+                                        current[item.key] === undefined || current[item.key] === ""
+                                          ? item.systemQuantity
+                                          : current[item.key],
+                                    },
                               {}
                             ),
                           }));
@@ -3915,6 +4046,119 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                       </SoftButton>
                     </SoftBox>
 
+                    {directProductPickerOpen && (
+                      <SoftBox
+                        mb={1.5}
+                        p={{ xs: 1.25, md: 1.5 }}
+                        borderRadius={2.5}
+                        bgcolor="#eef7ff"
+                        sx={{ border: "1px solid #90caf9" }}
+                      >
+                        <SoftBox
+                          display="flex"
+                          justifyContent="space-between"
+                          alignItems="center"
+                          gap={1}
+                          mb={1}
+                        >
+                          <SoftBox>
+                            <SoftTypography variant="button" fontWeight="bold" display="block">
+                              Thêm hàng đang có thực tế trên xe
+                            </SoftTypography>
+                            <SoftTypography variant="caption" color="text">
+                              Tìm trong toàn bộ danh mục; sản phẩm sẽ được thêm vào tồn xe sau khi
+                              đối chiếu và đồng bộ.
+                            </SoftTypography>
+                          </SoftBox>
+                          <IconButton
+                            size="small"
+                            onClick={() => setDirectProductPickerOpen(false)}
+                          >
+                            <Icon>close</Icon>
+                          </IconButton>
+                        </SoftBox>
+                        <Autocomplete
+                          value={null}
+                          inputValue={directProductSearch}
+                          onInputChange={(_, value, reason) => {
+                            if (reason !== "reset") setDirectProductSearch(value);
+                          }}
+                          onChange={(_, product) => product && addDirectStockProduct(product)}
+                          options={directProductOptions}
+                          loading={directProductLoading}
+                          openOnFocus
+                          autoHighlight
+                          filterOptions={(options) => options}
+                          getOptionLabel={(product) =>
+                            product?.name || product?.productName || product?.code || ""
+                          }
+                          isOptionEqualToValue={(option, value) =>
+                            String(getId(option)) === String(getId(value))
+                          }
+                          noOptionsText={
+                            directProductLoading
+                              ? "Đang tìm sản phẩm..."
+                              : "Không tìm thấy sản phẩm phù hợp"
+                          }
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              autoFocus
+                              placeholder="Nhập tên, mã hoặc barcode sản phẩm..."
+                              sx={{
+                                "& .MuiOutlinedInput-root": {
+                                  minHeight: 52,
+                                  borderRadius: 2,
+                                  bgcolor: "#fff",
+                                },
+                              }}
+                            />
+                          )}
+                          renderOption={(props, product) => {
+                            const { key, ...optionProps } = props;
+                            const code = String(product.code || "").toUpperCase();
+                            const included = directStockRows.some(
+                              (item) =>
+                                item.code === code ||
+                                (getId(product) &&
+                                  item.productId &&
+                                  String(item.productId) === String(getId(product)))
+                            );
+                            return (
+                              <SoftBox
+                                component="li"
+                                key={key || getId(product) || code}
+                                {...optionProps}
+                                sx={{
+                                  display: "flex !important",
+                                  alignItems: "center !important",
+                                  gap: "10px !important",
+                                  opacity: included ? 0.55 : 1,
+                                }}
+                              >
+                                <ProductThumbnail product={product} size={40} />
+                                <SoftBox minWidth={0} flex={1}>
+                                  <SoftTypography variant="button" fontWeight="bold" display="block">
+                                    {product.name || product.productName || "Sản phẩm"}
+                                  </SoftTypography>
+                                  <SoftTypography variant="caption" color="text">
+                                    {[product.code, product.barcode, product.unit]
+                                      .filter(Boolean)
+                                      .join(" · ")}
+                                  </SoftTypography>
+                                </SoftBox>
+                                {included && (
+                                  <SoftTypography variant="caption" fontWeight="bold" color="info">
+                                    Đã có
+                                  </SoftTypography>
+                                )}
+                              </SoftBox>
+                            );
+                          }}
+                        />
+                      </SoftBox>
+                    )}
+
                     <SoftBox
                       display="grid"
                       gap={1.15}
@@ -3929,9 +4173,21 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                             key={item.key}
                             p={{ xs: 1.35, sm: 1.5 }}
                             borderRadius={2.5}
-                            bgcolor={matched ? "#f1f8f3" : counted ? "#fff8f1" : "#fff"}
+                            bgcolor={
+                              item.isAdded
+                                ? counted
+                                  ? "#eefbf7"
+                                  : "#eef7ff"
+                                : matched
+                                ? "#f1f8f3"
+                                : counted
+                                ? "#fff8f1"
+                                : "#fff"
+                            }
                             sx={{
-                              border: matched
+                              border: item.isAdded
+                                ? "2px solid #4db6ac"
+                                : matched
                                 ? "2px solid #81c784"
                                 : counted
                                 ? "2px solid #ffb74d"
@@ -3940,6 +4196,21 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                           >
                             <SoftBox display="flex" justifyContent="space-between" gap={1}>
                               <SoftBox minWidth={0}>
+                                {item.isAdded && (
+                                  <SoftBox
+                                    component="span"
+                                    display="inline-block"
+                                    px={0.8}
+                                    py={0.25}
+                                    mb={0.45}
+                                    borderRadius={1}
+                                    bgcolor="#d7f4ed"
+                                    color="#00695c"
+                                    sx={{ fontSize: 11, fontWeight: 800 }}
+                                  >
+                                    NGOÀI DANH MỤC XE
+                                  </SoftBox>
+                                )}
                                 <SoftTypography variant="button" fontWeight="bold" display="block">
                                   {item.name}
                                 </SoftTypography>
@@ -3947,14 +4218,27 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                                   {[item.code, item.barcode, item.unit].filter(Boolean).join(" · ")}
                                 </SoftTypography>
                               </SoftBox>
-                              <SoftBox textAlign="right" flexShrink={0}>
-                                <SoftTypography variant="caption" color="text" display="block">
-                                  Trên app
-                                </SoftTypography>
-                                <SoftTypography variant="h6" fontWeight="bold" color="info">
-                                  {item.systemQuantity}
-                                </SoftTypography>
-                              </SoftBox>
+                              {item.isAdded ? (
+                                <Tooltip title="Xóa dòng sản phẩm đã thêm">
+                                  <IconButton
+                                    size="small"
+                                    color="error"
+                                    onClick={() => removeDirectStockProduct(item)}
+                                    sx={{ flexShrink: 0 }}
+                                  >
+                                    <Icon>delete_outline</Icon>
+                                  </IconButton>
+                                </Tooltip>
+                              ) : (
+                                <SoftBox textAlign="right" flexShrink={0}>
+                                  <SoftTypography variant="caption" color="text" display="block">
+                                    Trên app
+                                  </SoftTypography>
+                                  <SoftTypography variant="h6" fontWeight="bold" color="info">
+                                    {item.systemQuantity}
+                                  </SoftTypography>
+                                </SoftBox>
+                              )}
                             </SoftBox>
 
                             <SoftBox
@@ -4014,20 +4298,22 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                               >
                                 <Icon color="info">add</Icon>
                               </IconButton>
-                              <SoftButton
-                                size="small"
-                                variant={matched ? "gradient" : "outlined"}
-                                color="success"
-                                onClick={() =>
-                                  setDirectCounts((current) => ({
-                                    ...current,
-                                    [item.key]: item.systemQuantity,
-                                  }))
-                                }
-                                sx={{ minWidth: 60, height: 44 }}
-                              >
-                                Khớp
-                              </SoftButton>
+                              {!item.isAdded && (
+                                <SoftButton
+                                  size="small"
+                                  variant={matched ? "gradient" : "outlined"}
+                                  color="success"
+                                  onClick={() =>
+                                    setDirectCounts((current) => ({
+                                      ...current,
+                                      [item.key]: item.systemQuantity,
+                                    }))
+                                  }
+                                  sx={{ minWidth: 60, height: 44 }}
+                                >
+                                  Khớp
+                                </SoftButton>
+                              )}
                             </SoftBox>
 
                             {counted && (
@@ -4053,9 +4339,13 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                                   }}
                                 >
                                   {matched
-                                    ? "Khớp với tồn trên app"
+                                    ? item.isAdded
+                                      ? "Thực tế bằng 0 · Không thêm vào xe"
+                                      : "Khớp với tồn trên app"
                                     : difference < 0
                                     ? `Thiếu ${Math.abs(difference)}`
+                                    : item.isAdded
+                                    ? `Sẽ thêm ${difference} ${item.unit} vào xe khi đồng bộ`
                                     : `Thừa ${difference}`}
                                 </SoftTypography>
                               </SoftBox>
