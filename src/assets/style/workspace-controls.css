@@ -1,0 +1,214 @@
+@media screen {
+  :root {
+    --bo-control-fill: linear-gradient(155deg, #ffffff80 0%, #d4e7fa6e 52%, #c6dcf3af 100%);
+    --bo-control-shadow: inset 0 -1px 2px #4978ac2e, 0 2px 4px #1d47761f;
+    --bo-field-ring: 0 0 0 2px #2262ac4a;
+  }
+
+  body
+    :is(.MuiButton-contained, .MuiButton-outlined, .MuiIconButton-root, .MuiToggleButton-root, button[aria-pressed], .bo-glass-control, .bo-search-trigger, .bo-quick-action):not(.Mui-disabled, :disabled, [aria-disabled="true"]) {
+    background-color: #e9f3fe4d;
+    background-image: var(--bo-control-fill);
+    border-color: #8eafd28c;
+    box-shadow: var(--bo-control-shadow);
+    background-clip: padding-box;
+    transition: box-shadow 150ms ease, background-color 150ms ease, transform 150ms ease;
+  }
+
+  body :is(.MuiButton-root, .MuiIconButton-root, .MuiToggleButton-root):not(.Mui-disabled):hover {
+    transform: none;
+  }
+
+  body
+    :is(.MuiButton-outlined, .MuiIconButton-root, .MuiToggleButton-root, button[aria-pressed], .bo-glass-control, .bo-search-trigger, .bo-quick-action):not(.Mui-disabled, :disabled):hover,
+  body .MuiButton-text:not(.Mui-disabled):hover {
+    background-color: #b8d8fa92;
+    background-image: var(--bo-control-fill);
+    box-shadow: var(--bo-control-shadow);
+  }
+
+  body
+    :is(.MuiButton-contained, .MuiButton-outlined, .MuiIconButton-root, .MuiToggleButton-root, button[aria-pressed], .bo-glass-control, .bo-search-trigger, .bo-quick-action):not(.Mui-disabled, :disabled):active {
+    box-shadow: inset 0 2px 5px #16365c40;
+    transform: translateY(1px);
+  }
+
+  body
+    .MuiButton-root.MuiButton-contained:not(.Mui-disabled, [data-bo-tone="white"], [data-bo-tone="light"]) {
+    background-color: var(--bo-action-fill, #124785ed);
+    background-image: linear-gradient(165deg, #ffffff30, transparent 58%, #071d3840);
+    border-color: #ffffff42;
+    color: #fff;
+    box-shadow: inset 0 -2px 2px #17365645, 0 3px 7px #23456c36;
+    opacity: 1;
+  }
+
+  body
+    .MuiButton-root.MuiButton-contained:not(.Mui-disabled, [data-bo-tone="white"], [data-bo-tone="light"]):hover {
+    background-color: var(--bo-action-fill, #124785ed);
+    box-shadow: inset 0 -2px 2px #17365645, 0 4px 10px #23456c45;
+  }
+
+  body
+    .MuiButton-root.MuiButton-contained:not(.Mui-disabled, [data-bo-tone="white"], [data-bo-tone="light"]):active {
+    box-shadow: inset 0 2px 6px #071d3878;
+  }
+
+  :is([data-bo-tone="success"], .MuiButton-containedSuccess) {
+    --bo-action-fill: #0b5b4af2;
+  }
+  :is([data-bo-tone="error"], .MuiButton-containedError) {
+    --bo-action-fill: #a12037f2;
+  }
+  :is([data-bo-tone="warning"], .MuiButton-containedWarning) {
+    --bo-action-fill: #874303f2;
+  }
+  [data-bo-tone="primary"] {
+    --bo-action-fill: #63399cf2;
+  }
+  :is([data-bo-tone="secondary"], [data-bo-tone="dark"], .MuiButton-containedSecondary) {
+    --bo-action-fill: #263b58f2;
+  }
+
+  body .MuiButton-outlined[data-bo-tone="success"]:not(.Mui-disabled) {
+    color: #0b5b4a;
+  }
+
+  body .MuiButton-outlined[data-bo-tone="warning"]:not(.Mui-disabled) {
+    color: #874303;
+  }
+
+  body .MuiButton-outlined[data-bo-tone="error"]:not(.Mui-disabled) {
+    color: #a12037;
+  }
+
+  body
+    :is(.MuiInputBase-root, .bo-input-shell, .bo-select__control, select:not(.MuiNativeSelect-select, .MuiSelect-nativeInput), textarea:not(.MuiInputBase-input, [aria-hidden="true"])):not(.Mui-disabled, :disabled, .bo-input-inner, .bo-select__control--is-disabled, [data-bo-field="disabled"]) {
+    border-color: var(--bo-field-border, #8aa7c6);
+    background-color: #e8f3ff4d;
+    box-shadow: var(--bo-field-shadow, inset 0 1px 2px #183e661c, 0 1px 2px #183e660f);
+  }
+
+  body
+    :is(.MuiInputBase-root, .bo-input-shell, .bo-select__control, select:not(.MuiNativeSelect-select, .MuiSelect-nativeInput), textarea:not(.MuiInputBase-input, [aria-hidden="true"])):not(.Mui-disabled, :disabled, .bo-input-inner, .bo-select__control--is-disabled, [data-bo-field="disabled"], [data-bo-mark]) {
+    background-image: linear-gradient(168deg, #f5faff6e, #d9eafb70 55%, #c7dcf377);
+  }
+
+  body .bo-input-inner:not(.Mui-disabled) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  body
+    :is(.MuiInputBase-root, .bo-input-shell, .bo-select__control):not(.bo-input-inner):focus-within,
+  body .bo-select__control--is-focused,
+  body
+    :is(select:not(.MuiNativeSelect-select, .MuiSelect-nativeInput), textarea:not(.MuiInputBase-input)):focus-visible {
+    --bo-field-border: var(--bo-accent);
+    --bo-field-shadow: var(--bo-control-shadow), var(--bo-field-ring);
+  }
+
+  body :is(.MuiInputBase-root.Mui-error, [data-bo-field="error"]):not(.bo-input-inner) {
+    --bo-field-border: #b42332;
+    --bo-field-ring: 0 0 0 2px #b4233242;
+  }
+
+  body [data-bo-field="success"] {
+    --bo-field-border: #137450;
+    --bo-field-ring: 0 0 0 2px #13745042;
+  }
+
+  body .bo-input-inner.Mui-focused {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  body .MuiInputBase-root.Mui-disabled {
+    background-color: #e7edf3;
+  }
+
+  body .MuiSelect-iconOpen {
+    color: var(--bo-accent);
+  }
+
+  body :is(.MuiMenu-paper, .MuiAutocomplete-paper, .bo-select__menu) {
+    background: linear-gradient(145deg, #faffff, #e0efff);
+    border: 1px solid #ffffffdf;
+    box-shadow: var(--bo-glass-shadow);
+  }
+
+  body
+    :is(.MuiMenuItem-root.Mui-selected, .MuiAutocomplete-option[aria-selected="true"], .bo-select__option--is-selected, .MuiToggleButton-root.Mui-selected, button[aria-pressed="true"]):not(.Mui-disabled, :disabled) {
+    background-color: #c5dffab8;
+    background-image: linear-gradient(165deg, #ffffff8a, #a9cdf557);
+    box-shadow: inset 0 0 0 1px #6390c56e;
+    font-weight: 700;
+  }
+
+  body .bo-select__option--is-focused,
+  body .MuiAutocomplete-option.Mui-focused {
+    background-color: #d5e8fe;
+  }
+
+  body .MuiTabs-root {
+    background-image: linear-gradient(145deg, #ffffffa6, #c7ddf589);
+    box-shadow: inset 0 1px 3px #355b8629;
+  }
+
+  body .MuiTabs-indicator {
+    background-image: linear-gradient(155deg, #ffffff, #bfdbfaaf);
+    box-shadow: var(--bo-control-shadow);
+  }
+
+  body
+    :is(.MuiCheckbox-root, .MuiRadio-root):not(.Mui-disabled, .Mui-checked, .MuiCheckbox-indeterminate) {
+    background-color: #e1eefbef;
+    background-image: var(--bo-control-fill);
+    border-color: #7798bd;
+    box-shadow: var(--bo-control-shadow);
+  }
+
+  body :is(.MuiCheckbox-root, .MuiRadio-root).Mui-checked:not(.Mui-disabled),
+  body .MuiSwitch-thumb {
+    box-shadow: var(--bo-control-shadow);
+  }
+
+  body .MuiSwitch-track {
+    background-image: linear-gradient(145deg, #ffffff57, #a5c2e36b);
+  }
+  body .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-image: linear-gradient(145deg, #6babe4a1, #144784ef);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    body :is(.MuiMenu-paper, .MuiAutocomplete-paper, .bo-select__menu) {
+      background: linear-gradient(135deg, #f9fcfff0, #e2efffd4);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      backdrop-filter: blur(14px) saturate(145%);
+    }
+  }
+}
+
+@media screen and (prefers-reduced-transparency: reduce), screen and (prefers-contrast: more) {
+  :root {
+    --bo-control-fill: linear-gradient(#eff6ff, #dbeafa);
+  }
+
+  body
+    :is(.MuiInputBase-root, .bo-input-shell, .bo-select__control):not(.Mui-disabled, .bo-input-inner, .bo-select__control--is-disabled, [data-bo-field="disabled"]) {
+    background-color: #f1f6fc;
+  }
+
+  body :is(.MuiMenu-paper, .MuiAutocomplete-paper, .bo-select__menu) {
+    background: #f5f9ff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  body
+    :is(.MuiButton-root, .MuiIconButton-root, .MuiToggleButton-root, button[aria-pressed], .bo-glass-control, .bo-search-trigger, .bo-quick-action) {
+    transition: none;
+  }
+}

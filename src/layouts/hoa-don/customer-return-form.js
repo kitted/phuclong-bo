@@ -6,6 +6,7 @@ import IconButton from "@mui/material/IconButton";
 import MenuItem from "@mui/material/MenuItem";
 import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
+import GlassCalendar from "components/GlassCalendar";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import SoftBox from "components/SoftBox";
@@ -679,6 +680,16 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
                     value={returnDate}
                     onChange={(event) => setReturnDate(event.target.value)}
                     inputProps={{ step: 60 }}
+                    InputProps={{
+                      className: "bo-date-field",
+                      endAdornment: (
+                        <GlassCalendar
+                          type="datetime-local"
+                          value={returnDate}
+                          onSelect={(value) => setReturnDate(value)}
+                        />
+                      ),
+                    }}
                     helperText="Có thể chỉnh lại ngày và giờ thực tế nhận hàng từ khách"
                   />
                 </SoftBox>

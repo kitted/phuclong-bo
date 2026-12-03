@@ -3,6 +3,7 @@ import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Icon from "@mui/material/Icon";
 import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 import SoftBox from "components/SoftBox";
@@ -232,11 +233,11 @@ export default function DashboardLive() {
           mb={3}
         >
           <SoftBox>
-            <SoftTypography variant="h4" fontWeight="bold">
+            <SoftTypography component="h1" variant="h4" fontWeight="bold">
               Tổng quan vận hành
             </SoftTypography>
             <SoftTypography variant="caption" color="text">
-              Dữ liệu thật ·{" "}
+              Kỳ báo cáo ·{" "}
               {data.overview?.data?.period?.from
                 ? `${new Date(data.overview.data.period.from).toLocaleDateString(
                     "vi-VN"
@@ -295,6 +296,19 @@ export default function DashboardLive() {
             </SoftBox>
           </SoftBox>
         </SoftBox>
+        <nav className="bo-quick-actions" aria-label="Thao tác nhanh">
+          {[
+            ["/hoa-don?create=1", "add_shopping_cart", "Tạo hóa đơn"],
+            ["/nghiep-vu-ngay", "today", "Nghiệp vụ trong ngày"],
+            ["/quan-ly-xe", "local_shipping", "Quản lý xe tải"],
+            ["/ton-kho", "inventory_2", "Kiểm tra tồn kho"],
+          ].map(([path, icon, label]) => (
+            <Link key={path} to={path} className="bo-quick-action">
+              <Icon aria-hidden="true">{icon}</Icon>
+              {label}
+            </Link>
+          ))}
+        </nav>
         {loading && (
           <SoftTypography variant="button" display="block" mb={2}>
             Đang tổng hợp dữ liệu...

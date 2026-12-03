@@ -383,7 +383,7 @@ function DailyReportTab() {
               ["Doanh thu ròng", money(summary.netRevenue), "trending_up", "#e0f7fa"],
             ].map(([label, value, icon, background]) => (
               <Grid item xs={6} md key={label}>
-                <SoftBox p={1.5} borderRadius={2} bgcolor={background} height="100%">
+                <SoftBox surface="featured" p={1.5} borderRadius={2} bgcolor={background} height="100%">
                   <Icon fontSize="small">{icon}</Icon>
                   <SoftTypography variant="caption" color="text" display="block">
                     {label}
@@ -413,7 +413,7 @@ function DailyReportTab() {
                 </Grid>
               ))}
               <Grid item xs={12}>
-                <SoftBox p={1.25} borderRadius={1.5} bgcolor="#eef5ff">
+                <SoftBox surface="glass" p={1.25} borderRadius={1.5} bgcolor="#eef5ff">
                   <SoftTypography variant="caption" color="text" display="block">
                     Sale lập báo cáo
                   </SoftTypography>
@@ -434,6 +434,7 @@ function DailyReportTab() {
               {(preview.documents || []).map((doc) => (
                 <SoftBox
                   key={`${doc.type}-${doc.id}`}
+                  surface="glass"
                   display="flex"
                   justifyContent="space-between"
                   alignItems="center"
@@ -468,6 +469,7 @@ function DailyReportTab() {
               {(preview.products || []).map((product) => (
                 <SoftBox
                   key={product.productId}
+                  surface="glass"
                   display="flex"
                   justifyContent="space-between"
                   alignItems="center"
@@ -490,7 +492,7 @@ function DailyReportTab() {
               ))}
             </Grid>
           </Grid>
-          <SoftBox mt={2} p={{ xs: 1.5, md: 2 }} borderRadius={2} bgcolor="#fffaf0">
+          <SoftBox surface="glass" mt={2} p={{ xs: 1.5, md: 2 }} borderRadius={2} bgcolor="#fffaf0">
             <SoftTypography variant="button" fontWeight="bold" display="block" mb={1}>
               Chi phí trong ngày
             </SoftTypography>
@@ -935,14 +937,10 @@ export default function DailyOperationsV2() {
       <DashboardNavbar />
       <SoftBox py={3} pb={{ xs: 10, md: 3 }}>
         <SoftBox
+          className="bo-glass-surface"
           mb={2}
           p={{ xs: 2, md: 3 }}
           borderRadius={3}
-          sx={{
-            color: "#fff",
-            background: "linear-gradient(135deg, #0f4c81 0%, #1976d2 55%, #26a69a 100%)",
-            boxShadow: "0 12px 32px rgba(21, 101, 192, 0.2)",
-          }}
         >
           <SoftBox display="flex" alignItems="center" gap={1.5}>
             <SoftBox
@@ -952,15 +950,15 @@ export default function DailyOperationsV2() {
               display="flex"
               alignItems="center"
               justifyContent="center"
-              sx={{ bgcolor: "rgba(255,255,255,0.18)", flexShrink: 0 }}
+              sx={{ bgcolor: "var(--bo-selected)", flexShrink: 0 }}
             >
-              <Icon sx={{ color: "#fff", fontSize: { xs: 28, md: 34 } }}>today</Icon>
+              <Icon sx={{ color: "var(--bo-accent)", fontSize: { xs: 28, md: 34 } }}>today</Icon>
             </SoftBox>
             <SoftBox>
-              <SoftTypography variant="h4" fontWeight="bold" sx={{ color: "#fff" }}>
+              <SoftTypography component="h1" variant="h4" fontWeight="bold">
                 Nghiệp vụ trong ngày
               </SoftTypography>
-              <SoftTypography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+              <SoftTypography variant="body2" color="text">
                 Chọn công việc cần làm, kiểm tra bản xem trước rồi mới xác nhận lưu.
               </SoftTypography>
             </SoftBox>
@@ -1006,11 +1004,9 @@ export default function DailyOperationsV2() {
             gap={1}
             sx={{
               gridTemplateColumns: {
-                xs: "repeat(3, minmax(190px, 1fr))",
+                xs: "1fr",
                 sm: "repeat(3, minmax(0, 1fr))",
               },
-              overflowX: { xs: "auto", sm: "visible" },
-              pb: { xs: 0.5, sm: 0 },
             }}
           >
             {dailyGroups.map((group) => {
@@ -1066,11 +1062,9 @@ export default function DailyOperationsV2() {
               gap={1}
               sx={{
                 gridTemplateColumns: {
-                  xs: `repeat(${visibleSections.length}, minmax(165px, 1fr))`,
+                  xs: "repeat(2, minmax(0, 1fr))",
                   md: `repeat(${visibleSections.length}, minmax(0, 1fr))`,
                 },
-                overflowX: { xs: "auto", md: "visible" },
-                pb: { xs: 0.5, md: 0 },
               }}
             >
               {visibleSections.map((section) => {

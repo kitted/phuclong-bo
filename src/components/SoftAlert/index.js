@@ -21,8 +21,13 @@ function SoftAlert({ color, dismissible, children, ...rest }) {
   // The base template for the alert
   const alertTemplate = (mount = true) => (
     <Fade in={mount} timeout={300}>
-      <SoftAlertRoot ownerState={{ color }} {...rest}>
-        <SoftBox display="flex" alignItems="center" color="white">
+      <SoftAlertRoot
+        ownerState={{ color }}
+        {...rest}
+        className={["bo-alert", rest.className].filter(Boolean).join(" ")}
+        data-bo-alert={color}
+      >
+        <SoftBox display="flex" alignItems="center" color="inherit">
           {children}
         </SoftBox>
         {dismissible ? (

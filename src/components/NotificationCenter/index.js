@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Badge from "@mui/material/Badge";
 import CircularProgress from "@mui/material/CircularProgress";
-import Divider from "@mui/material/Divider";
 import Icon from "@mui/material/Icon";
 import IconButton from "@mui/material/IconButton";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
@@ -219,6 +218,7 @@ export default function NotificationCenter({ light = false }) {
         disableBackdropTransition={false}
         ModalProps={{ keepMounted: true, disableScrollLock: true, sx: { zIndex: 1700 } }}
         PaperProps={{
+          className: "bo-glass-surface bo-notification-panel",
           sx: {
             position: "fixed !important",
             top: "0 !important",
@@ -231,7 +231,6 @@ export default function NotificationCenter({ light = false }) {
             maxHeight: "100dvh !important",
             margin: "0 !important",
             borderRadius: "24px 0 0 24px !important",
-            bgcolor: "#f0f2f5",
             pt: "env(safe-area-inset-top)",
             pb: "env(safe-area-inset-bottom)",
             overflowY: "auto",
@@ -245,16 +244,15 @@ export default function NotificationCenter({ light = false }) {
         }}
       >
         <SoftBox
+          className="bo-notification-header"
           position="sticky"
           top={0}
           zIndex={2}
-          bgcolor="#fff"
           px={2}
           py={1.5}
           display="flex"
           alignItems="center"
           gap={1}
-          sx={{ borderBottom: "1px solid #e4e6eb" }}
         >
           <IconButton
             onClick={() => setOpen(false)}
@@ -306,10 +304,12 @@ export default function NotificationCenter({ light = false }) {
               background: "#eceff1",
             };
             return (
-              <SoftBox key={idOf(notification) || index} bgcolor="#fff">
+              <SoftBox key={idOf(notification) || index} className="bo-notification-entry">
                 <SoftBox
                   component="button"
                   type="button"
+                  className="bo-notification-item"
+                  data-unread={!notification.readAt}
                   width="100%"
                   px={2}
                   py={1.5}
@@ -319,10 +319,8 @@ export default function NotificationCenter({ light = false }) {
                   onClick={() => markRead(notification)}
                   sx={{
                     border: 0,
-                    bgcolor: notification.readAt ? "#fff" : "#eef6ff",
                     cursor: "pointer",
                     font: "inherit",
-                    "&:active": { bgcolor: "#e3f2fd" },
                   }}
                 >
                   <SoftBox
@@ -351,7 +349,7 @@ export default function NotificationCenter({ light = false }) {
                       variant="caption"
                       display="block"
                       mt={0.25}
-                      sx={{ color: "#344767", lineHeight: 1.4 }}
+                      sx={{ color: "var(--bo-muted)", lineHeight: 1.4 }}
                     >
                       {notification.message}
                     </SoftTypography>
@@ -362,7 +360,6 @@ export default function NotificationCenter({ light = false }) {
                   </SoftBox>
                   <Icon sx={{ color: "#8a8d91", mt: 1 }}>chevron_right</Icon>
                 </SoftBox>
-                <Divider />
               </SoftBox>
             );
           })}

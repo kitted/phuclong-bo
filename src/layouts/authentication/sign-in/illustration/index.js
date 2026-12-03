@@ -29,7 +29,9 @@ function Illustration() {
     setData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (loading) return;
     if (!data.username) {
       setErr("Vui lòng nhập số điện thoại hoặc email");
       setTimeout(() => {
@@ -61,7 +63,8 @@ function Illustration() {
       setLoading(false);
     } catch (error) {
       setLoading(false);
-      setErr(error?.response?.data?.message);
+      const message = error?.response?.data?.message;
+      setErr(typeof message === "string" ? message : "Không thể đăng nhập. Vui lòng thử lại.");
       setTimeout(() => {
         setErr("");
       }, 3000);
@@ -72,16 +75,27 @@ function Illustration() {
     <IllustrationLayout
       title="Đăng nhập"
       description={
-        err ? <p style={{ color: "red" }}>{err}</p> : "Nhập tài khoản và mật khẩu để tiếp tục"
+        err ? (
+          <p role="alert" style={{ color: "#b42332" }}>
+            {err}
+          </p>
+        ) : (
+          "Nhập tài khoản và mật khẩu để tiếp tục"
+        )
       }
       illustration={{
         title: "Phúc Long",
-        description: "Hệ thống Quản lý Kho",
+        description: "Quản lý bán hàng & kho",
       }}
     >
-      <SoftBox component="form" role="form">
+      <SoftBox component="form" onSubmit={handleSubmit} aria-label="Đăng nhập">
         <SoftBox mb={2}>
+          <label className="bo-auth-label" htmlFor="bo-username">
+            Tài khoản
+          </label>
           <SoftInput
+            id="bo-username"
+            autoComplete="username"
             type="text"
             name="username"
             placeholder="Số điện thoại hoặc email"
@@ -90,7 +104,12 @@ function Illustration() {
           />
         </SoftBox>
         <SoftBox mb={2}>
+          <label className="bo-auth-label" htmlFor="bo-password">
+            Mật khẩu
+          </label>
           <SoftInput
+            id="bo-password"
+            autoComplete="current-password"
             type="password"
             name="password"
             placeholder="Mật khẩu"
@@ -109,9 +128,16 @@ function Illustration() {
             &nbsp;&nbsp;Remember me
           </SoftTypography>
         </SoftBox> */}
-        <SoftBox mt={4} mb={1}>
-          <SoftButton onClick={handleSubmit} variant="gradient" color="info" size="large" fullWidth>
-            {loading ? "Loading..." : "Đăng Nhập"}
+        <SoftBox mt={3}>
+          <SoftButton
+            type="submit"
+            disabled={loading}
+            variant="gradient"
+            color="info"
+            size="large"
+            fullWidth
+          >
+            {loading ? "Đang đăng nhập…" : "Đăng nhập"}
           </SoftButton>
         </SoftBox>
         {/* <SoftBox mt={3} textAlign="center">

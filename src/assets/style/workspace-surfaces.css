@@ -1,0 +1,106 @@
+@media screen {
+  :root {
+    --bo-card-tint: linear-gradient(145deg, #ffffffb3, #eaf5fd8c 46%, #d1e5f6ae);
+    --bo-feature-tint: linear-gradient(145deg, #ffffffe0, #dceeff9f 52%, #bbdedfae);
+    --bo-popup-tint: linear-gradient(145deg, #fcffffe8, #e5f2fff1 60%, #d7e9f9e0);
+    --bo-panel-edge: #8caed045;
+    --bo-panel-depth: inset 0 -1px 2px #5982aa36, inset 0 0 0 1px var(--bo-panel-edge),
+      0 3px 8px #1f446618, 0 10px 26px #24487020;
+    --bo-feature-depth: inset 0 0 0 1px var(--bo-panel-edge), inset 0 -2px 3px #5888b837,
+      0 5px 12px #234e7b24, 0 14px 30px #2a577c26;
+    --bo-popup-depth: inset 0 0 0 1px var(--bo-panel-edge), 0 20px 65px #142b4952;
+    --bo-backdrop-tint: #19304d50;
+  }
+
+  :root[data-bo-theme="dark"] {
+    --bo-card-tint: linear-gradient(145deg, #355475bc, #1b2d47c2 48%, #19334bad);
+    --bo-feature-tint: linear-gradient(145deg, #41658eba, #223955c9 52%, #245250a8);
+    --bo-popup-tint: linear-gradient(145deg, #355274ef, #20344ced 55%, #172c42f5);
+    --bo-panel-edge: #8bb7dd55;
+    --bo-panel-depth: inset 0 1px 1px #b5d5ff46, inset 0 -1px 2px #6a8dbb35,
+      inset 0 0 0 1px var(--bo-panel-edge), 0 4px 10px #0004, 0 10px 26px #0003;
+    --bo-feature-depth: inset 0 1px 2px #badbff79, inset 0 0 0 1px var(--bo-panel-edge),
+      inset 0 -2px 3px #76a0cd46, 0 5px 12px #0004, 0 14px 30px #0003;
+    --bo-popup-depth: inset 0 1px 2px #badbff67, inset 0 0 0 1px var(--bo-panel-edge),
+      0 20px 65px #0008;
+    --bo-backdrop-tint: #07111eb0;
+  }
+
+  body
+    :is(.MuiPaper-root, [data-bo-panel], .swal2-popup, .leaflet-popup-content-wrapper):not(.MuiAppBar-root, .MuiDrawer-paper),
+  body
+    .MuiModal-root:not(.MuiDialog-root, .MuiPopover-root, .MuiDrawer-root)
+    > [tabindex="-1"]:not([data-test^="sentinel"], [data-testid^="sentinel"]) {
+    --bo-local-fill: var(--bo-card-tint);
+    --bo-local-depth: var(--bo-panel-depth);
+    background: var(--bo-local-fill);
+    box-shadow: var(--bo-local-depth);
+    border-color: var(--bo-panel-edge);
+  }
+
+  body :is(.MuiCard-root, [data-bo-panel]) {
+    background-color: transparent;
+  }
+
+  body
+    :is(.admin-summary-card.MuiCard-root, .admin-summary-grid .MuiCard-root, .admin-summary-grid
+      [data-bo-panel], [data-bo-panel="featured"]) {
+    --bo-local-fill: var(--bo-feature-tint);
+    --bo-local-depth: var(--bo-feature-depth);
+  }
+
+  body
+    :is(.MuiDialog-paper, .MuiPopover-paper, .MuiAutocomplete-paper, .swal2-popup, .leaflet-popup-content-wrapper):not(.MuiDrawer-paper),
+  body
+    .MuiModal-root:not(.MuiDialog-root, .MuiPopover-root, .MuiDrawer-root)
+    > [tabindex="-1"]:not([data-test^="sentinel"], [data-testid^="sentinel"]) {
+    --bo-local-fill: var(--bo-popup-tint);
+    --bo-local-depth: var(--bo-popup-depth);
+    color: var(--bo-ink);
+  }
+
+  body :is(.MuiModal-root .MuiBackdrop-root, .swal2-container.swal2-backdrop-show) {
+    background-color: var(--bo-backdrop-tint);
+  }
+
+  body .MuiDialogActions-root {
+    background: var(--bo-table-row-alt);
+    border-top: 1px solid var(--bo-line);
+  }
+
+  body .MuiTableContainer-root {
+    border-color: var(--bo-panel-edge);
+  }
+  body .leaflet-popup-tip {
+    background: var(--bo-surface-raised);
+  }
+  body .MuiTooltip-tooltip {
+    background: var(--bo-popup-tint);
+    color: var(--bo-ink);
+    border: 1px solid var(--bo-panel-edge);
+    box-shadow: var(--bo-panel-depth);
+  }
+  body .MuiTooltip-arrow {
+    color: var(--bo-surface-raised);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    body
+      :is(.MuiDialog-paper, .MuiPopover-paper, .MuiAutocomplete-paper, .MuiModal-root:not(.MuiDialog-root, .MuiPopover-root, .MuiDrawer-root)
+        > [tabindex="-1"]:not([data-test^="sentinel"], [data-testid^="sentinel"]), .swal2-popup, .leaflet-popup-content-wrapper) {
+      -webkit-backdrop-filter: blur(14px) saturate(138%);
+      backdrop-filter: blur(14px) saturate(138%);
+    }
+  }
+}
+
+@media screen and (prefers-reduced-transparency: reduce), screen and (prefers-contrast: more) {
+  body
+    :is(.MuiPaper-root:not(.MuiAppBar-root, .MuiDrawer-paper), [data-bo-panel], .MuiModal-root:not(.MuiDialog-root, .MuiPopover-root, .MuiDrawer-root)
+      > [tabindex="-1"]:not([data-test^="sentinel"], [data-testid^="sentinel"]), .swal2-popup, .leaflet-popup-content-wrapper, .MuiTooltip-tooltip) {
+    background: var(--bo-surface);
+    border-color: var(--bo-line);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

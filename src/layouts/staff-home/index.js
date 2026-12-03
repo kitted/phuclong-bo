@@ -24,6 +24,7 @@ import { CreateInvoiceModal } from "layouts/hoa-don";
 import { toast } from "react-toastify";
 import StaffAccountMenu from "components/StaffAccountMenu";
 import NotificationCenter from "components/NotificationCenter";
+import { useWorkspaceNavigation } from "components/WorkspaceNavigation";
 import QuickCustomerLocation from "./quick-customer-location";
 import { LeadModal } from "layouts/leads";
 import QuickNoteService from "services/quickNoteService";
@@ -618,6 +619,7 @@ function KpiDetail({ item, open, onClose }) {
 }
 
 export default function StaffHome() {
+  const { openSearch } = useWorkspaceNavigation();
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth?.user || {});
   const [loading, setLoading] = useState(true);
@@ -711,20 +713,20 @@ export default function StaffHome() {
   };
 
   return (
-    <SoftBox minHeight="100vh" sx={{ bgcolor: "#f0f2f5", pb: { xs: 10, md: 4 } }}>
+    <SoftBox component="main" minHeight="100vh" sx={{ pb: { xs: 10, md: 4 } }}>
       <SoftBox
         maxWidth={720}
         mx="auto"
-        sx={{ bgcolor: { xs: "#f0f2f5", md: "transparent" }, minHeight: "100vh" }}
+        sx={{ minHeight: "100vh" }}
       >
         <SoftBox
+          component="header"
+          className="bo-staff-header bo-glass-surface"
           position="sticky"
           top={0}
           zIndex={20}
-          bgcolor="#fff"
           px={2}
           py={1.25}
-          sx={{ borderBottom: "1px solid #e4e6eb" }}
         >
           <SoftBox display="flex" alignItems="center" gap={1.25}>
             <Avatar
@@ -742,13 +744,17 @@ export default function StaffHome() {
               </SoftTypography>
             </SoftBox>
             <IconButton
+              aria-label="Làm mới bảng tin"
               onClick={() => setRefreshKey((value) => value + 1)}
               sx={{ bgcolor: "#f0f2f5" }}
             >
               <Icon>refresh</Icon>
             </IconButton>
-            <IconButton onClick={() => setSaleOpen(true)} sx={{ bgcolor: "#f0f2f5" }}>
+            <IconButton aria-label="Tạo hóa đơn" onClick={() => setSaleOpen(true)} sx={{ bgcolor: "#f0f2f5" }}>
               <Icon>add</Icon>
+            </IconButton>
+            <IconButton aria-label="Tìm chức năng" onClick={openSearch} sx={{ display: { xs: "none", md: "inline-flex" } }}>
+              <Icon>search</Icon>
             </IconButton>
             <NotificationCenter />
             <StaffAccountMenu />
@@ -800,6 +806,7 @@ export default function StaffHome() {
             {leads.map((lead) => (
               <SoftBox
                 key={lead.id || lead._id}
+                surface="glass"
                 component="button"
                 type="button"
                 onClick={() => setDetailLead(lead)}

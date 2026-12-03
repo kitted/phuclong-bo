@@ -1,6 +1,7 @@
 // @mui material components
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
+import { workspaceColor } from "assets/theme/workspaceSx";
 
 export default styled(Box)(({ theme, ownerState }) => {
   const { palette, functions, borders, boxShadows } = theme;
@@ -70,7 +71,10 @@ export default styled(Box)(({ theme, ownerState }) => {
   } else if (validColors.find((el) => el === bgColor)) {
     backgroundValue = palette[bgColor] ? palette[bgColor].main : greyColors[bgColor];
   } else {
-    backgroundValue = bgColor;
+    backgroundValue = workspaceColor(theme, bgColor);
+  }
+  if (variant !== "gradient" && theme.palette.mode === "dark" && bgColor === "white") {
+    backgroundValue = "var(--bo-surface)";
   }
 
   // color value
@@ -78,6 +82,8 @@ export default styled(Box)(({ theme, ownerState }) => {
 
   if (validColors.find((el) => el === color)) {
     colorValue = palette[color] ? palette[color].main : greyColors[color];
+  } else {
+    colorValue = workspaceColor(theme, color, true);
   }
 
   // borderRadius value

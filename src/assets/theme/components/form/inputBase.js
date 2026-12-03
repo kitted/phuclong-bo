@@ -6,7 +6,7 @@ import borders from "assets/theme/base/borders";
 // Soft UI Dashboard PRO helper functions
 import pxToRem from "assets/theme/functions/pxToRem";
 
-const { dark, white, grey, inputColors } = colors;
+const { white, inputColors } = colors;
 const { size, fontWeightRegular } = typography;
 const { borderWidth, borderRadius } = borders;
 
@@ -21,8 +21,8 @@ const inputBase = {
       fontSize: `${size.sm} !important`,
       fontWeight: `${fontWeightRegular} !important`,
       lineHeight: "1.4 !important",
-      color: `${grey[700]} !important`,
-      backgroundColor: `${white.main} !important`,
+      color: "var(--bo-ink, #495057)",
+      backgroundColor: white.main,
       backgroundClip: "padding-box !important",
       border: `${borderWidth[1]} solid ${inputColors.borderColor.main}`,
       appearance: "none !important",
@@ -37,7 +37,7 @@ const inputBase = {
       padding: "0 !important",
 
       "&::-webkit-input-placeholder": {
-        color: `${dark.main} !important`,
+        color: "var(--bo-muted, #192e46)",
       },
     },
   },

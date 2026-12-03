@@ -3,9 +3,8 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { keyframes } from "@emotion/react";
 
-const shimmer = keyframes`
-  0% { background-position: 180% 0; }
-  100% { background-position: -180% 0; }
+const pulse = keyframes`
+  50% { opacity: .4; }
 `;
 
 export default function RegionLoadingState({ label, minHeight, rows }) {
@@ -20,7 +19,8 @@ export default function RegionLoadingState({ label, minHeight, rows }) {
         overflow: "hidden",
         px: { xs: 1.5, sm: 2.5 },
         py: 2.5,
-        bgcolor: "rgba(248,250,252,.8)",
+        bgcolor: "var(--bo-surface, #f8fafc)",
+        borderRadius: "var(--bo-radius-panel, 16px)",
       }}
     >
       <Box display="grid" gap={1.25} aria-hidden="true">
@@ -31,10 +31,7 @@ export default function RegionLoadingState({ label, minHeight, rows }) {
               height: index === 0 ? 38 : 48,
               width: index === 0 ? "68%" : "100%",
               borderRadius: 1.5,
-              background:
-                "linear-gradient(100deg, #edf1f5 25%, #f8fafc 42%, #e6edf3 58%, #edf1f5 75%)",
-              backgroundSize: "220% 100%",
-              animation: `${shimmer} 1.35s linear infinite`,
+              bgcolor: "var(--bo-selected, #edf1f5)",
             }}
           />
         ))}
@@ -53,12 +50,26 @@ export default function RegionLoadingState({ label, minHeight, rows }) {
             px: 1.75,
             py: 1,
             borderRadius: 4,
-            bgcolor: "rgba(255,255,255,.94)",
-            border: "1px solid #dbe5ee",
-            boxShadow: "0 6px 20px rgba(15,42,68,.1)",
+            bgcolor: "var(--bo-surface, #fff)",
+            border: "1px solid var(--bo-line, #dbe5ee)",
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
           }}
         >
-          <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: "#31506d" }}>
+          <Box
+            aria-hidden="true"
+            sx={{
+              width: 8,
+              height: 8,
+              borderRadius: "50%",
+              bgcolor: "var(--bo-accent, #1755a2)",
+              "@media (prefers-reduced-motion: no-preference)": {
+                animation: `${pulse} 1.2s ease-in-out infinite`,
+              },
+            }}
+          />
+          <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: "var(--bo-ink, #31506d)" }}>
             {label}
           </Typography>
         </Box>

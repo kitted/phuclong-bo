@@ -1,4 +1,5 @@
 // Phuc Long Warehouse App – Routes
+import { lazy } from "react";
 import Shop from "examples/Icons/Shop";
 import Office from "examples/Icons/Office";
 import Document from "examples/Icons/Document";
@@ -6,35 +7,35 @@ import CustomerSupport from "examples/Icons/CustomerSupport";
 import SpaceShip from "examples/Icons/SpaceShip";
 import Cube from "examples/Icons/Cube";
 
-// Layouts
-import Default from "layouts/dashboards/default";
-import DanhMuc from "layouts/danh-muc"; // <-- Thêm import này
-import HangHoa from "layouts/hang-hoa";
-import NhapKho from "layouts/nhap-kho";
-import HoaDon from "layouts/hoa-don";
-import QuanLyXe from "layouts/quan-ly-xe";
-import TonKho from "layouts/ton-kho";
-import NhaCungCap from "layouts/nha-cung-cap";
-import BaoCao from "layouts/bao-cao";
-import KhachHang from "layouts/khach-hang";
-import KhuyenMai from "layouts/khuyen-mai";
-import NhanVien from "layouts/nhan-vien";
-import AuditLogs from "layouts/audit-logs";
-import StaffHome from "layouts/staff-home";
-import ThuCongNo from "layouts/thu-cong-no";
-import BackupData from "layouts/backup-data";
-import DailyOperations from "layouts/nghiep-vu-ngay/v2";
-import QuickNotes from "layouts/quick-notes";
-import WebsiteAdmin from "layouts/website-admin";
-import WebsiteProducts from "layouts/website-products";
-import WebsiteProductEditor from "layouts/website-product-editor";
-import WebsiteContents from "layouts/website-contents";
-import WebsiteContentEditor from "layouts/website-content-editor";
-import Leads from "layouts/leads";
-import CustomerCoins from "layouts/customer-coins";
-import DocumentSafety from "layouts/document-safety";
-import WarrantyReturns from "layouts/warranty-returns";
-import SalesRoutes from "layouts/sales-routes";
+// Load each workspace only when its route is opened.
+const Default = lazy(() => import("layouts/dashboards/default"));
+const DanhMuc = lazy(() => import("layouts/danh-muc"));
+const HangHoa = lazy(() => import("layouts/hang-hoa"));
+const NhapKho = lazy(() => import("layouts/nhap-kho"));
+const HoaDon = lazy(() => import("layouts/hoa-don"));
+const QuanLyXe = lazy(() => import("layouts/quan-ly-xe"));
+const TonKho = lazy(() => import("layouts/ton-kho"));
+const NhaCungCap = lazy(() => import("layouts/nha-cung-cap"));
+const BaoCao = lazy(() => import("layouts/bao-cao"));
+const KhachHang = lazy(() => import("layouts/khach-hang"));
+const KhuyenMai = lazy(() => import("layouts/khuyen-mai"));
+const NhanVien = lazy(() => import("layouts/nhan-vien"));
+const AuditLogs = lazy(() => import("layouts/audit-logs"));
+const StaffHome = lazy(() => import("layouts/staff-home"));
+const ThuCongNo = lazy(() => import("layouts/thu-cong-no"));
+const BackupData = lazy(() => import("layouts/backup-data"));
+const DailyOperations = lazy(() => import("layouts/nghiep-vu-ngay/v2"));
+const QuickNotes = lazy(() => import("layouts/quick-notes"));
+const WebsiteAdmin = lazy(() => import("layouts/website-admin"));
+const WebsiteProducts = lazy(() => import("layouts/website-products"));
+const WebsiteProductEditor = lazy(() => import("layouts/website-product-editor"));
+const WebsiteContents = lazy(() => import("layouts/website-contents"));
+const WebsiteContentEditor = lazy(() => import("layouts/website-content-editor"));
+const Leads = lazy(() => import("layouts/leads"));
+const CustomerCoins = lazy(() => import("layouts/customer-coins"));
+const DocumentSafety = lazy(() => import("layouts/document-safety"));
+const WarrantyReturns = lazy(() => import("layouts/warranty-returns"));
+const SalesRoutes = lazy(() => import("layouts/sales-routes"));
 
 const routes = [
   {

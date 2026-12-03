@@ -25,7 +25,7 @@ function MultiSelect(props) {
           {label}
         </label>
         <div
-          className="cursor-pointer h-10 w-full outline-none pl-3 relative"
+          className="bo-glass-control cursor-pointer h-10 w-full outline-none pl-3 relative"
           style={{ border: "0.0625rem solid #d2d6da", borderRadius: "4px" }}
           onClick={() => setIsOpen(!isOpen)}
         >
@@ -48,7 +48,7 @@ function MultiSelect(props) {
       </div>
 
       <div
-        className={`p-2 flex flex-col gap-2 max-h-[150px] overflow-y-auto dropdown ${
+        className={`bo-select__menu p-2 flex flex-col gap-2 max-h-[150px] overflow-y-auto dropdown ${
           isOpen ? "open" : ""
         } transition-all delay-150`}
         style={{

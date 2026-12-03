@@ -31,7 +31,6 @@ const operationOptions = [
     description: "Trừ kho chính và cộng tồn xe",
     icon: "local_shipping",
     color: "#1976d2",
-    background: "#e3f2fd",
   },
   {
     value: "RETURN",
@@ -39,7 +38,6 @@ const operationOptions = [
     description: "Trừ tồn xe và cộng lại kho chính",
     icon: "assignment_return",
     color: "#ef6c00",
-    background: "#fff3e0",
   },
   {
     value: "TRUCK_TO_TRUCK",
@@ -47,7 +45,6 @@ const operationOptions = [
     description: "Chuyển tồn trực tiếp giữa hai xe",
     icon: "swap_horiz",
     color: "#2e7d32",
-    background: "#e8f5e9",
   },
 ];
 
@@ -270,6 +267,9 @@ export default function QuickTruckOperations() {
               <SoftBox
                 component="button"
                 type="button"
+                className="bo-glass-control bo-operation-choice"
+                aria-pressed={selected}
+                style={{ "--bo-selection-color": option.color }}
                 onClick={() => changeOperation(option.value)}
                 width="100%"
                 p={1.5}
@@ -278,11 +278,7 @@ export default function QuickTruckOperations() {
                 gap={1.25}
                 borderRadius={2}
                 textAlign="left"
-                sx={{
-                  cursor: "pointer",
-                  border: selected ? `2px solid ${option.color}` : "1px solid #dfe4ea",
-                  background: selected ? option.background : "#fff",
-                }}
+                sx={{ cursor: "pointer" }}
               >
                 <Icon sx={{ color: option.color }}>{option.icon}</Icon>
                 <SoftBox>
@@ -298,7 +294,7 @@ export default function QuickTruckOperations() {
           );
         })}
       </Grid>
-      <SoftBox p={{ xs: 1.5, md: 2.25 }} borderRadius={3} bgcolor="#f7f9fc">
+      <SoftBox p={{ xs: 1.5, md: 2.25 }} surface="glass">
         <Grid container spacing={1.5}>
           <Grid item xs={12} md={4}>
             <SoftTypography variant="caption" fontWeight="bold" display="block" mb={0.5}>

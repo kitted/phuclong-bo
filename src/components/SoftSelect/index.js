@@ -17,6 +17,7 @@ const SoftSelect = forwardRef(({ size, error, success, placeholder, ...rest }, r
   return (
     <Select
       {...rest}
+      classNamePrefix="bo-select"
       ref={ref}
       placeholder={placeholder || "Chọn..."}
       // components={{ NoOptionsMessage }}

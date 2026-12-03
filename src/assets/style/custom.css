@@ -156,7 +156,7 @@ input[name="tongThuong"]
     height: auto;
     overflow-y: auto;
     overscroll-behavior-y: auto;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     -webkit-overflow-scrolling: touch;
     -webkit-tap-highlight-color: transparent;
   }
@@ -176,9 +176,7 @@ input[name="tongThuong"]
   }
 
   body.admin-touch-ui .MuiCard-root {
-    border: 1px solid #e2e8f0;
     border-radius: 16px;
-    box-shadow: 0 4px 18px rgba(32, 58, 84, 0.06);
   }
 
   body.admin-touch-ui .MuiButton-root {
@@ -227,7 +225,7 @@ input[name="tongThuong"]
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #f7f9fc !important;
+    background: var(--bo-table-head) !important;
   }
 
   body.admin-touch-ui table {

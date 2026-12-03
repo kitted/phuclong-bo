@@ -26,7 +26,7 @@ const select = {
     },
 
     icon: {
-      display: "none",
+      color: "var(--bo-muted, #495c72)",
     },
   },
 };

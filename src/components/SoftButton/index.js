@@ -25,6 +25,7 @@ const SoftButton = forwardRef(
   ({ color, variant, size, circular, iconOnly, children, ...rest }, ref) => (
     <SoftButtonRoot
       {...rest}
+      data-bo-tone={color}
       ref={ref}
       color="primary"
       variant={variant === "gradient" ? "contained" : variant}

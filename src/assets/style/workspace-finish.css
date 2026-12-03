@@ -1,0 +1,234 @@
+@media screen {
+  :root {
+    --bo-radius-control: 13px;
+    --bo-radius-row: 13px;
+    --bo-radius-panel: 19px;
+    --bo-radius-float: 22px;
+    --bo-finish-control-depth: inset 0 -2px 4px #5481af34, 0 3px 9px #1e4a7626;
+    --bo-finish-row-depth: inset 0 1px 0 #85abd92d, inset 0 -1px 0 #6a9ac33d;
+    --bo-finish-row-sheen: linear-gradient(180deg, #f3fbff5e, transparent 45%, #bacfe42b);
+    --bo-finish-row-hover: linear-gradient(180deg, #e8f6ffcb, #b5d7f197);
+    --bo-finish-row-warning: linear-gradient(180deg, #fff7d8c4, #f4d79091);
+    --bo-finish-row-attention: linear-gradient(180deg, #fff0f2e0, #f2c0c594);
+    --bo-finish-attention-ink: #a42132;
+    --bo-finish-option-fill: linear-gradient(155deg, #f4faffb0, #d7e8f88c);
+    --bo-finish-option-active: linear-gradient(145deg, #edf7ff, #b9dafa);
+    --bo-finish-pinned: linear-gradient(145deg, #fff7e1c9, #f4cb788f);
+    --bo-finish-strength: 29%;
+  }
+
+  :root[data-bo-theme="dark"] {
+    --bo-finish-control-depth: inset 0 1px 4px #7bb9ed69, inset 0 -2px 4px #0d1d3a4f,
+      0 3px 9px #0005;
+    --bo-finish-row-depth: inset 0 1px 0 #80afd33b, inset 0 -1px 0 #5a85b45e;
+    --bo-finish-row-sheen: linear-gradient(180deg, #c2deff1f, transparent 45%, #0e213942);
+    --bo-finish-row-hover: linear-gradient(180deg, #436a91a6, #274b71c4);
+    --bo-finish-row-warning: linear-gradient(180deg, #705823b8, #4f3b21c4);
+    --bo-finish-row-attention: linear-gradient(180deg, #6e3d4cb8, #482735c4);
+    --bo-finish-attention-ink: #ffb5be;
+    --bo-finish-option-fill: linear-gradient(155deg, #40668a8a, #253e5d9a);
+    --bo-finish-option-active: linear-gradient(145deg, #426e99, #254c73);
+    --bo-finish-pinned: linear-gradient(145deg, #725329d9, #47341dd4);
+    --bo-finish-strength: 37%;
+  }
+
+  body
+    :is(.bo-glass-surface, [data-bo-panel], .MuiCard-root, .MuiTableContainer-root, .MuiDialog-paper, .MuiPopover-paper, .MuiAutocomplete-paper, .bo-select__menu, .swal2-popup) {
+    background-clip: border-box;
+    border-color: transparent !important;
+  }
+
+  body :is([data-bo-panel], .MuiCard-root, .MuiTableContainer-root) {
+    border-radius: var(--bo-radius-panel) !important;
+  }
+  body
+    :is(.bo-auth-panel, .MuiDialog-paper, .MuiPopover-paper, .MuiAutocomplete-paper, .bo-select__menu, .swal2-popup, .bo-sidebar
+      .MuiDrawer-paper),
+  body
+    .MuiModal-root:not(.MuiDialog-root, .MuiPopover-root, .MuiDrawer-root)
+    > [tabindex="-1"]:not([data-test^="sentinel"], [data-testid^="sentinel"]) {
+    border-radius: var(--bo-radius-float) !important;
+    border-color: transparent !important;
+  }
+
+  body
+    :is(.MuiInputBase-root:not(.bo-input-inner), .bo-input-shell, .bo-select__control, .MuiButton-root, .MuiToggleButton-root, button[aria-pressed], [data-bo-control], .bo-glass-control, .bo-search-trigger, .bo-quick-action) {
+    border-radius: var(--bo-radius-control) !important;
+  }
+
+  body
+    :is(.MuiButton-root, .MuiIconButton-root, .MuiToggleButton-root, button[aria-pressed], [data-bo-control], .bo-glass-control, .bo-search-trigger, .bo-quick-action) {
+    background-clip: border-box;
+    border-color: transparent !important;
+  }
+
+  body [data-bo-control]:not(:disabled, [aria-disabled="true"], [data-bo-panel]) {
+    background-image: var(--bo-control-fill);
+    box-shadow: var(--bo-finish-control-depth);
+  }
+
+  body
+    :is(.MuiButton-outlined, .MuiIconButton-root, .MuiToggleButton-root, .bo-glass-control, .bo-search-trigger, .bo-quick-action):not(.Mui-disabled, :disabled, [aria-disabled="true"]) {
+    box-shadow: var(--bo-finish-control-depth);
+  }
+
+  body .MuiInputBase-root .MuiInputBase-input:focus-visible {
+    outline: none;
+  }
+  body .bo-operation-choice {
+    min-height: 74px;
+  }
+
+  body table tbody tr[data-bo-row-tone="attention"] {
+    --bo-row-tone-fill: var(--bo-finish-row-attention);
+  }
+  body table tbody tr[data-bo-row-tone="warning"] {
+    --bo-row-tone-fill: var(--bo-finish-row-warning);
+  }
+  body table tbody tr[data-bo-row-tone] {
+    background-image: var(--bo-row-tone-fill, var(--bo-row-fill)) !important;
+  }
+
+  body [data-bo-panel][data-bo-pinned="true"] {
+    --bo-local-fill: var(--bo-finish-pinned);
+    --bo-local-depth: var(--bo-finish-control-depth);
+  }
+
+  body :is(.MuiAutocomplete-listbox, .MuiMenu-list, .bo-select__menu-list) {
+    padding: 6px;
+    border-radius: inherit;
+  }
+
+  body :is(.MuiAutocomplete-option, .MuiMenuItem-root, .bo-select__option) {
+    border-radius: var(--bo-radius-control);
+    margin-block: 2px;
+    background-image: var(--bo-finish-option-fill);
+    box-shadow: var(--bo-finish-row-depth);
+  }
+
+  body
+    :is(.MuiAutocomplete-option.Mui-focused, .MuiAutocomplete-option.Mui-focusVisible, .MuiMenuItem-root:hover, .bo-select__option--is-focused) {
+    background: var(--bo-finish-option-active);
+  }
+
+  body
+    :is(button[aria-pressed="true"], .MuiToggleButton-root.Mui-selected, .MuiMenuItem-root.Mui-selected, .MuiAutocomplete-option[aria-selected="true"], .bo-select__option--is-selected):not(:disabled, .Mui-disabled, [aria-disabled="true"]) {
+    background: var(--bo-finish-option-active);
+    box-shadow: var(--bo-finish-control-depth);
+    color: var(--bo-ink);
+  }
+
+  @supports (color: color-mix(in srgb, red, transparent)) {
+    body
+      :is(button[aria-pressed="true"], .MuiToggleButton-root.Mui-selected):not(:disabled, .Mui-disabled, [aria-disabled="true"]) {
+      background: linear-gradient(
+        155deg,
+        color-mix(
+          in srgb,
+          var(--bo-selection-color, var(--bo-accent)) var(--bo-finish-strength),
+          var(--bo-surface)
+        ),
+        color-mix(
+          in srgb,
+          var(--bo-selection-color, var(--bo-accent)) 43%,
+          var(--bo-surface-raised)
+        )
+      );
+    }
+  }
+
+  body [data-bo-tone="warning"] {
+    --bo-selection-color: #e79b28;
+  }
+  body [data-bo-tone="success"] {
+    --bo-selection-color: #36a77e;
+  }
+  body [data-bo-tone="error"] {
+    --bo-selection-color: #de5f73;
+  }
+
+  body .flatpickr-monthSelect-month {
+    color: var(--bo-ink);
+    background: var(--bo-finish-option-fill);
+    border: 0;
+    border-radius: 10px;
+    box-shadow: var(--bo-finish-row-depth);
+  }
+  body .bo-calendar-panel .flatpickr-monthSelect-month:is(.selected, :hover, :focus-visible) {
+    color: var(--bo-choice-ink);
+    background: var(--bo-choice-fill);
+    box-shadow: var(--bo-finish-control-depth);
+  }
+  body .flatpickr-monthSelect-month.flatpickr-disabled {
+    opacity: 0.45;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  body table:not([data-mobile-table="keep"], [data-mobile-table-scope="keep"] table) {
+    border-collapse: separate !important;
+    border-spacing: 0 5px;
+  }
+
+  body table:not([data-mobile-table="keep"], [data-mobile-table-scope="keep"] table) tbody tr {
+    background-image: none !important;
+    background-color: transparent !important;
+    box-shadow: none;
+  }
+  body table tbody tr:not(.Mui-selected, [aria-selected="true"], [data-selected="true"]):hover {
+    --bo-row-fill: var(--bo-finish-row-hover);
+  }
+  body table tbody tr[data-bo-row-tone] {
+    background-image: none !important;
+  }
+  body
+    table:not([data-mobile-table="keep"], [data-mobile-table-scope="keep"] table)
+    :is(th, td):first-child {
+    border-start-start-radius: var(--bo-radius-row);
+    border-end-start-radius: var(--bo-radius-row);
+  }
+  body
+    table:not([data-mobile-table="keep"], [data-mobile-table-scope="keep"] table)
+    :is(th, td):last-child {
+    border-start-end-radius: var(--bo-radius-row);
+    border-end-end-radius: var(--bo-radius-row);
+  }
+
+  body table:not([data-mobile-table="keep"], [data-mobile-table-scope="keep"] table) tbody td {
+    background-color: transparent;
+    background-image: var(--bo-finish-row-sheen), var(--bo-row-tone-fill, var(--bo-row-fill));
+    background-clip: border-box;
+    border-bottom-color: transparent !important;
+    box-shadow: var(--bo-finish-row-depth);
+  }
+  body
+    table
+    tbody
+    tr:is(.Mui-selected, [aria-selected="true"], [data-selected="true"])
+    > td:first-child {
+    box-shadow: inset 3px 0 var(--bo-choice-edge), var(--bo-finish-row-depth);
+  }
+  @supports selector(tr:has(input:checked)) {
+    body table tbody tr:has(td input[type="checkbox"]:checked) {
+      --bo-row-fill: var(--bo-choice-fill);
+      box-shadow: none;
+    }
+    body table tbody tr:has(td input[type="checkbox"]:checked) > td:first-child {
+      box-shadow: inset 3px 0 var(--bo-choice-edge), var(--bo-finish-row-depth);
+    }
+  }
+}
+@media screen and (max-width: 1199.95px) {
+  body .admin-responsive-table tbody tr {
+    border-radius: var(--bo-radius-panel);
+    border-color: transparent !important;
+    box-shadow: var(--bo-finish-control-depth);
+  }
+}
+
+@media screen and (prefers-reduced-transparency: reduce), screen and (prefers-contrast: more) {
+  body
+    :is(.MuiAutocomplete-option, .MuiMenuItem-root, .bo-select__option, .flatpickr-monthSelect-month) {
+    background-color: var(--bo-surface);
+  }
+}

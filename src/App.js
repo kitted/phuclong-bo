@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import "react-toastify/dist/ReactToastify.css";
 // react-router components
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 // @mui material components
-import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 
 // Soft UI Dashboard PRO React components
@@ -14,33 +13,40 @@ import SoftBox from "components/SoftBox";
 import Sidenav from "examples/Sidenav";
 
 // Soft UI Dashboard PRO React themes
-import themeRTL from "assets/theme/theme-rtl";
 
 // Phuc Long Warehouse App routes
 import routes from "routes";
-import ForgotPassword from "layouts/authentication/reset-password/illustration";
-import ChangePassword from "layouts/authentication/change-password";
-import AccessDenied from "layouts/authentication/error/AccessDenied";
 
 // Soft UI Dashboard PRO React contexts
-import { useSoftUIController, setMiniSidenav } from "context";
-// import axios from "axios";
+import { useSoftUIController } from "context";
 
 // Images
 import "./assets/style/custom.css";
+import "./assets/style/workspace.css";
+import "./assets/style/workspace-controls.css";
+import "./assets/style/workspace-data.css";
+import "./assets/style/workspace-surfaces.css";
+import "./assets/style/workspace-finish.css";
 import { useSelector } from "react-redux";
 import { authSelector } from "redux/selector";
-import Illustration from "layouts/authentication/sign-in/illustration";
 import { ToastContainer } from "react-toastify";
 import StaffMobileNav from "components/StaffMobileNav";
 import AdminTouchNavigation from "components/AdminTouchNavigation";
 import ResponsiveTableCards from "components/ResponsiveTableCards";
 import useAutoRefreshUser from "hook/useAutoRefreshUser";
+import WorkspaceNavigationProvider from "components/WorkspaceNavigation";
+import { WorkspaceAppearanceProvider } from "components/WorkspaceAppearance";
+import RegionLoadingState from "components/RegionLoadingState";
+
+const Illustration = lazy(() => import("layouts/authentication/sign-in/illustration"));
+const ForgotPassword = lazy(() => import("layouts/authentication/reset-password/illustration"));
+const ChangePassword = lazy(() => import("layouts/authentication/change-password"));
+const AccessDenied = lazy(() => import("layouts/authentication/error/AccessDenied"));
+
 export default function App() {
   useAutoRefreshUser();
-  const [controller, dispatch] = useSoftUIController();
-  const { miniSidenav, direction, layout, sidenavColor } = controller;
-  const [onMouseEnter, setOnMouseEnter] = useState(false);
+  const [controller] = useSoftUIController();
+  const { direction, layout } = controller;
   const { pathname } = useLocation();
   const { user } = useSelector(authSelector);
   const normalizedRole = String(user?.role || "").toLowerCase();
@@ -52,22 +58,6 @@ export default function App() {
     layout === "dashboard" &&
     !pathname.startsWith("/user/") &&
     pathname !== "/access-denied";
-
-  // Open sidenav when mouse enter on mini sidenav
-  const handleOnMouseEnter = () => {
-    if (miniSidenav && !onMouseEnter) {
-      setMiniSidenav(dispatch, false);
-      setOnMouseEnter(true);
-    }
-  };
-
-  // Close sidenav when mouse leave mini sidenav
-  const handleOnMouseLeave = () => {
-    if (onMouseEnter) {
-      setMiniSidenav(dispatch, true);
-      setOnMouseEnter(false);
-    }
-  };
 
   // Setting the dir attribute for the body element
   useEffect(() => {
@@ -87,14 +77,12 @@ export default function App() {
 
   const getRoutes = (allRoutes) =>
     allRoutes.map((route) => {
-      let isPermission = Object?.entries(route?.permission)?.map(([key, value]) => ({
-        value,
-      }));
-      if (route.collapse && isPermission.some((value) => value.value === user.role)) {
+      if (!route.permission?.includes(normalizedRole)) return null;
+      if (route.collapse) {
         return getRoutes(route.collapse);
       }
 
-      if (route.route && isPermission.some((value) => value.value === user.role)) {
+      if (route.route) {
         return <Route exact path={route.route} element={route.component} key={route.key} />;
       }
 
@@ -127,47 +115,59 @@ export default function App() {
   // }, [user]); // Gửi request khi user thay đổi (login/logout)
 
   return (
-    <ThemeProvider theme={themeRTL}>
+    <WorkspaceAppearanceProvider>
       <CssBaseline />
-      {isAuthenticated && layout === "dashboard" && pathname !== "/staff-home" && (
-        <SoftBox display={normalizedRole === "admin" ? { xs: "none", xl: "block" } : "block"}>
-          <Sidenav
-            color={sidenavColor}
-            brandName="Phúc Long"
-            subTitle="Quản lý Kho"
-            routes={routes}
-            user={user}
-            onMouseEnter={handleOnMouseEnter}
-            onMouseLeave={handleOnMouseLeave}
-          />
-        </SoftBox>
-      )}
-      <Routes>
-        {!isAuthenticated ? (
-          <>
-            <Route
-              path="/dashboards/forgot-password"
-              element={<ForgotPassword />}
-              key="forgot-password"
-            />
-            <Route path="*" element={<Illustration />} key="sign-in" />
-          </>
-        ) : (
-          <>
-            {getRoutes(routes)}
-            <Route exact path="/access-denied" element={<AccessDenied />} />
-            <Route exact path="/user/change-password" element={<ChangePassword />} />
-            <Route
-              path="*"
-              element={<Navigate to={normalizedRole === "staff" ? "/staff-home" : "/dashboards"} />}
-            />
-          </>
+      <WorkspaceNavigationProvider routes={routes} role={isAuthenticated ? normalizedRole : ""}>
+        {isAuthenticated && layout === "dashboard" && pathname !== "/staff-home" && (
+          <SoftBox display={normalizedRole === "admin" ? { xs: "none", xl: "block" } : "block"}>
+            <Sidenav role={normalizedRole} />
+          </SoftBox>
         )}
-      </Routes>
-      {isAuthenticated && normalizedRole === "staff" && <StaffMobileNav />}
-      {adminTouchActive && <AdminTouchNavigation />}
-      {isAuthenticated && <ResponsiveTableCards />}
-      <ToastContainer autoClose={5000} />
-    </ThemeProvider>
+        <Suspense
+          fallback={
+            <SoftBox
+              p={2}
+              sx={{
+                ml:
+                  isAuthenticated && layout === "dashboard" && pathname !== "/staff-home"
+                    ? { xs: 0, xl: "272px" }
+                    : 0,
+              }}
+            >
+              <RegionLoadingState label="Đang tải màn hình…" minHeight={250} rows={3} />
+            </SoftBox>
+          }
+        >
+          <Routes>
+            {!isAuthenticated ? (
+              <>
+                <Route
+                  path="/dashboards/forgot-password"
+                  element={<ForgotPassword />}
+                  key="forgot-password"
+                />
+                <Route path="*" element={<Illustration />} key="sign-in" />
+              </>
+            ) : (
+              <>
+                {getRoutes(routes)}
+                <Route exact path="/access-denied" element={<AccessDenied />} />
+                <Route exact path="/user/change-password" element={<ChangePassword />} />
+                <Route
+                  path="*"
+                  element={
+                    <Navigate to={normalizedRole === "staff" ? "/staff-home" : "/dashboards"} />
+                  }
+                />
+              </>
+            )}
+          </Routes>
+        </Suspense>
+        {isAuthenticated && normalizedRole === "staff" && <StaffMobileNav />}
+        {adminTouchActive && <AdminTouchNavigation />}
+        {isAuthenticated && <ResponsiveTableCards />}
+        <ToastContainer autoClose={5000} className="bo-toast-container" />
+      </WorkspaceNavigationProvider>
+    </WorkspaceAppearanceProvider>
   );
 }

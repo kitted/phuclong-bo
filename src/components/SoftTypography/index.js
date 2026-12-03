@@ -5,6 +5,7 @@ import PropTypes from "prop-types";
 
 // Custom styles for SoftTypography
 import SoftTypographyRoot from "components/SoftTypography/SoftTypographyRoot";
+import { workspaceSx } from "assets/theme/workspaceSx";
 
 const SoftTypography = forwardRef(
   (
@@ -13,6 +14,7 @@ const SoftTypography = forwardRef(
   ) => (
     <SoftTypographyRoot
       {...rest}
+      sx={workspaceSx(rest.sx)}
       ref={ref}
       ownerState={{ color, textTransform, verticalAlign, fontWeight, opacity, textGradient }}
     >

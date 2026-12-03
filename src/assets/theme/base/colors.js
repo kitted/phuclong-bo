@@ -6,12 +6,12 @@
 
 const colors = {
   background: {
-    default: "#f8f9fa",
+    default: "#edf3f8",
   },
 
   text: {
-    main: "#67748e",
-    focus: "#67748e",
+    main: "#495c72",
+    focus: "#33485e",
   },
 
   transparent: {
@@ -40,8 +40,8 @@ const colors = {
   },
 
   info: {
-    main: "#17c1e8",
-    focus: "#3acaeb",
+    main: "#1755a2",
+    focus: "#144882",
   },
 
   success: {
@@ -65,8 +65,8 @@ const colors = {
   },
 
   dark: {
-    main: "#344767",
-    focus: "#344767",
+    main: "#192e46",
+    focus: "#192e46",
   },
 
   grey: {
@@ -93,8 +93,8 @@ const colors = {
     },
 
     info: {
-      main: "#2152ff",
-      state: "#21d4fd",
+      main: "#144784",
+      state: "#245bb0",
     },
 
     success: {

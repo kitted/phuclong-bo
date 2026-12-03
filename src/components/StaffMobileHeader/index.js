@@ -21,16 +21,16 @@ export default function StaffMobileHeader({ title, subtitle, onRefresh }) {
   const name = user.fullName || user.name || user.username || "Nhân viên";
   return (
     <SoftBox
+      component="header"
+      className="bo-staff-header bo-glass-surface"
       display={{ xs: "flex", md: "none" }}
       position="sticky"
       top={0}
       zIndex={1200}
-      bgcolor="#fff"
       px={2}
       py={1.25}
       alignItems="center"
       gap={1.2}
-      sx={{ borderBottom: "1px solid #e4e6eb" }}
     >
       <Avatar
         src={user.avatar || user.avatarUrl}
@@ -47,7 +47,7 @@ export default function StaffMobileHeader({ title, subtitle, onRefresh }) {
         </SoftTypography>
       </SoftBox>
       {onRefresh && (
-        <IconButton onClick={onRefresh} sx={{ bgcolor: "#f0f2f5" }}>
+        <IconButton aria-label="Làm mới dữ liệu" onClick={onRefresh} sx={{ bgcolor: "#f0f2f5" }}>
           <Icon>refresh</Icon>
         </IconButton>
       )}

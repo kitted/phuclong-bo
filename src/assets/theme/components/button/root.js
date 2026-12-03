@@ -20,8 +20,6 @@ const root = {
   textAlign: "center",
   textTransform: "uppercase",
   userSelect: "none",
-  backgroundSize: "150% !important",
-  backgroundPositionX: "25% !important",
   transition: `all 150ms ease-in`,
 
   "&:hover": {

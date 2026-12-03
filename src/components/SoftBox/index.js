@@ -5,11 +5,29 @@ import PropTypes from "prop-types";
 
 // Custom styles for SoftBox
 import SoftBoxRoot from "components/SoftBox/SoftBoxRoot";
+import { workspaceSx } from "assets/theme/workspaceSx";
+import { isWorkspacePanel } from "assets/theme/workspacePanel";
 
 const SoftBox = forwardRef(
-  ({ variant, bgColor, color, opacity, borderRadius, shadow, ...rest }, ref) => (
+  (
+    { variant, bgColor, color, opacity, borderRadius, shadow, sx, bgcolor, surface, ...rest },
+    ref
+  ) => (
     <SoftBoxRoot
       {...rest}
+      data-bo-control={rest.component === "button" ? "" : undefined}
+      data-bo-panel={
+        surface === "solid"
+          ? undefined
+          : surface ||
+            (isWorkspacePanel({ ...rest, variant, bgColor, bgcolor, borderRadius, shadow, sx })
+              ? "glass"
+              : undefined)
+      }
+      sx={[
+        ...(bgcolor === undefined ? [] : [workspaceSx({ bgcolor })]),
+        ...(Array.isArray(sx) ? workspaceSx(sx) : sx ? [workspaceSx(sx)] : []),
+      ]}
       ref={ref}
       ownerState={{ variant, bgColor, color, opacity, borderRadius, shadow }}
     />
@@ -34,6 +52,7 @@ SoftBox.propTypes = {
   opacity: PropTypes.number,
   borderRadius: PropTypes.string,
   shadow: PropTypes.string,
+  surface: PropTypes.oneOf(["glass", "featured", "solid"]),
 };
 
 export default SoftBox;

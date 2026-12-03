@@ -871,8 +871,6 @@ export default function InvoiceFollowUpTab() {
                 <TableCell
                   key={label}
                   sx={{
-                    bgcolor: "#315f50 !important",
-                    color: "#fff !important",
                     fontWeight: 800,
                     whiteSpace: "nowrap",
                     fontSize: 12,
@@ -902,14 +900,14 @@ export default function InvoiceFollowUpTab() {
               return (
                 <TableRow
                   key={key}
-                  sx={{
-                    bgcolor: row.difficultCustomer
-                      ? "#fff1f2"
-                      : row.needsFollowUp
-                      ? "#fff1f2"
+                  data-bo-row-tone={
+                    row.difficultCustomer || row.needsFollowUp
+                      ? "attention"
                       : dirty
-                      ? "#fffde7"
-                      : "#fff",
+                      ? "warning"
+                      : undefined
+                  }
+                  sx={{
                     "& td": {
                       borderColor: "#cbd5e1",
                       verticalAlign: "top",
@@ -922,7 +920,7 @@ export default function InvoiceFollowUpTab() {
                       ? {
                           "& td, & td .MuiTypography-root, & td .MuiInputBase-input, & td .MuiSelect-select":
                             {
-                              color: "#c62828 !important",
+                              color: "var(--bo-finish-attention-ink, #c62828) !important",
                             },
                         }
                       : {}),

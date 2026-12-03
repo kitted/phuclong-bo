@@ -13,6 +13,7 @@ import SoftBox from "components/SoftBox";
 import { useSoftUIController, setLayout } from "context";
 import { useSelector } from "react-redux";
 import GlobalLoadingRegion from "components/GlobalLoadingRegion";
+import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 
 function DashboardLayout({ children, compactMobile = false }) {
   const [controller, dispatch] = useSoftUIController();
@@ -28,6 +29,8 @@ function DashboardLayout({ children, compactMobile = false }) {
 
   return (
     <SoftBox
+      component="main"
+      className="bo-workspace"
       sx={({ breakpoints, transitions, functions: { pxToRem } }) => ({
         p: compactMobile ? { xs: 0, md: 3 } : isAdmin ? undefined : 3,
         px: isAdmin ? { xs: 1, sm: 1.5, md: 2, xl: 3 } : undefined,
@@ -44,14 +47,16 @@ function DashboardLayout({ children, compactMobile = false }) {
               sm: "calc(94px + env(safe-area-inset-bottom))",
               xl: 3,
             }
-          : undefined,
+          : compactMobile
+          ? undefined
+          : { xs: "calc(84px + env(safe-area-inset-bottom))", md: 3 },
         minHeight: "100vh",
         position: "relative",
-        touchAction: "pan-y",
+        touchAction: "pan-y pinch-zoom",
         WebkitOverflowScrolling: "touch",
 
         [breakpoints.up("xl")]: {
-          marginLeft: miniSidenav ? pxToRem(120) : pxToRem(274),
+          marginLeft: miniSidenav ? pxToRem(100) : pxToRem(272),
           transition: transitions.create(["margin-left", "margin-right"], {
             easing: transitions.easing.easeInOut,
             duration: transitions.duration.standard,
@@ -61,6 +66,7 @@ function DashboardLayout({ children, compactMobile = false }) {
     >
       <SoftBox position="relative" minHeight="inherit">
         <GlobalLoadingRegion />
+        {compactMobile && !isAdmin && <DashboardNavbar hiddenOnPhone />}
         {children}
       </SoftBox>
     </SoftBox>

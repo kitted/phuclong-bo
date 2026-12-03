@@ -11,16 +11,36 @@ import SoftInputIconRoot from "components/SoftInput/SoftInputIconRoot";
 
 // Soft UI Dashboard PRO React contexts
 import { useSoftUIController } from "context";
+import GlassCalendar from "components/GlassCalendar";
+
+function pickNativeDate(value, anchor, type) {
+  const input = anchor?.closest(".bo-date-field")?.querySelector(`input[type="${type}"]`);
+  if (!input) return;
+  const current = input.value;
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  setValue.call(input, value);
+  if (!input.validity.valid) {
+    setValue.call(input, current);
+    return;
+  }
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
 
 const SoftInput = forwardRef(({ size, icon, error, success, disabled, ...rest }, ref) => {
   let template;
   const [controller] = useSoftUIController();
   const { direction } = controller;
   const iconDirection = icon?.direction;
+  const calendar = ["date", "datetime-local", "month"].includes(rest.type) && !rest.endAdornment;
 
   if (icon?.component && icon.direction === "left") {
     template = (
-      <SoftInputWithIconRoot ref={ref} ownerState={{ error, success, disabled }}>
+      <SoftInputWithIconRoot
+        ref={ref}
+        className="bo-input-shell"
+        data-bo-field={disabled ? "disabled" : error ? "error" : success ? "success" : undefined}
+        ownerState={{ error, success, disabled }}
+      >
         <SoftInputIconBoxRoot ownerState={{ size }}>
           <SoftInputIconRoot fontSize="small" ownerState={{ size }}>
             {icon.component}
@@ -28,15 +48,24 @@ const SoftInput = forwardRef(({ size, icon, error, success, disabled, ...rest },
         </SoftInputIconBoxRoot>
         <SoftInputRoot
           {...rest}
+          className={["bo-input-inner", rest.className].filter(Boolean).join(" ")}
+          disabled={disabled}
           ownerState={{ size, error, success, iconDirection, direction, disabled }}
         />
       </SoftInputWithIconRoot>
     );
   } else if (icon?.component && icon.direction === "right") {
     template = (
-      <SoftInputWithIconRoot ref={ref} ownerState={{ error, success, disabled }}>
+      <SoftInputWithIconRoot
+        ref={ref}
+        className="bo-input-shell"
+        data-bo-field={disabled ? "disabled" : error ? "error" : success ? "success" : undefined}
+        ownerState={{ error, success, disabled }}
+      >
         <SoftInputRoot
           {...rest}
+          className={["bo-input-inner", rest.className].filter(Boolean).join(" ")}
+          disabled={disabled}
           ownerState={{ size, error, success, iconDirection, direction, disabled }}
         />
         <SoftInputIconBoxRoot ownerState={{ size }}>
@@ -48,7 +77,29 @@ const SoftInput = forwardRef(({ size, icon, error, success, disabled, ...rest },
     );
   } else {
     template = (
-      <SoftInputRoot {...rest} ref={ref} ownerState={{ size, error, success, disabled }} />
+      <SoftInputRoot
+        {...rest}
+        ref={ref}
+        disabled={disabled}
+        className={[rest.className, calendar && "bo-date-field"].filter(Boolean).join(" ")}
+        endAdornment={
+          calendar ? (
+            <GlassCalendar
+              type={rest.type}
+              value={rest.value ?? rest.defaultValue}
+              min={rest.inputProps?.min}
+              max={rest.inputProps?.max}
+              disabled={disabled || rest.readOnly || rest.inputProps?.readOnly}
+              onSelect={(value, anchor) => pickNativeDate(value, anchor, rest.type)}
+            />
+          ) : (
+            rest.endAdornment
+          )
+        }
+        data-bo-mark={error || success ? "" : undefined}
+        data-bo-field={error ? "error" : success ? "success" : undefined}
+        ownerState={{ size, error, success, disabled }}
+      />
     );
   }
 

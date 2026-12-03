@@ -1,14 +1,6 @@
 // Soft UI Dashboard PRO React Base Styles
-import colors from "assets/theme/base/colors";
 import borders from "assets/theme/base/borders";
-import boxShadows from "assets/theme/base/boxShadows";
-
-// Soft UI Dashboard PRO React Helper Function
-import rgba from "assets/theme/functions/rgba";
-
-const { black, white } = colors;
-const { borderWidth, borderRadius } = borders;
-const { xxl } = boxShadows;
+const { borderRadius } = borders;
 
 const card = {
   styleOverrides: {
@@ -18,11 +10,11 @@ const card = {
       position: "relative",
       minWidth: 0,
       wordWrap: "break-word",
-      backgroundColor: white.main,
+      background: "var(--bo-panel-fill, #ffffff)",
       backgroundClip: "border-box",
-      border: `${borderWidth[0]} solid ${rgba(black.main, 0.125)}`,
+      border: "1px solid var(--bo-line, #d8e3ee)",
       borderRadius: borderRadius.xl,
-      boxShadow: xxl,
+      boxShadow: "var(--bo-card-shadow, 0 3px 14px #183e660d)",
     },
   },
 };

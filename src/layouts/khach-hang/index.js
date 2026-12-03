@@ -8,6 +8,8 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import FormControl from "@mui/material/FormControl";
 import Tooltip from "@mui/material/Tooltip";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useSelector } from "react-redux";
@@ -1442,15 +1444,14 @@ function CustomerDetail({
               </Grid>
             </Grid>
             <Card sx={{ mt: 2, overflow: "hidden", borderRadius: { xs: readOnly ? 0 : 2, md: 2 } }}>
-              <SoftBox
-                display="flex"
-                sx={{
-                  overflowX: "auto",
-                  WebkitOverflowScrolling: "touch",
-                  scrollbarWidth: "none",
-                  borderBottom: "1px solid #e4e6eb",
-                  "&::-webkit-scrollbar": { display: "none" },
-                }}
+              <Tabs
+                className="bo-customer-tabs"
+                value={tab}
+                onChange={(_, selectedTab) => setTab(selectedTab)}
+                variant="scrollable"
+                scrollButtons="auto"
+                allowScrollButtonsMobile
+                aria-label="Hồ sơ khách hàng"
               >
                 {[
                   "Hồ sơ",
@@ -1461,33 +1462,10 @@ function CustomerDetail({
                   "Lịch sử công nợ",
                   "Cửa tiệm",
                   `Tương tác (${customer.interactions.length})`,
-                ].map((label, index) => (
-                  <SoftBox
-                    key={label}
-                    component="button"
-                    type="button"
-                    onClick={() => setTab(index)}
-                    px={{ xs: 1.75, md: 2.25 }}
-                    py={1.5}
-                    flex={{ md: "1 0 auto" }}
-                    flexShrink={0}
-                    sx={{
-                      border: 0,
-                      borderBottom: tab === index ? "3px solid #1877f2" : "3px solid transparent",
-                      background: "#fff",
-                      color: tab === index ? "#1877f2" : "#65676b",
-                      fontSize: 12,
-                      fontWeight: tab === index ? 700 : 500,
-                      minWidth: { md: 120 },
-                      whiteSpace: "nowrap",
-                      cursor: "pointer",
-                      "&:hover": { background: "#f5f7fa" },
-                    }}
-                  >
-                    {label}
-                  </SoftBox>
+                ].map((label) => (
+                  <Tab key={label} label={label} />
                 ))}
-              </SoftBox>
+              </Tabs>
               <SoftBox p={{ xs: readOnly ? 1.5 : 3, md: 3 }} sx={{ overflow: "hidden" }}>
                 {tab === 0 && (
                   <Grid container spacing={2}>
@@ -2747,7 +2725,7 @@ export default function KhachHang() {
             >
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
-                  <tr style={{ background: "#F8F9FA" }}>
+                  <tr>
                     {[
                       "Khách hàng",
                       "Liên hệ",
@@ -2760,7 +2738,7 @@ export default function KhachHang() {
                     ].map((item, index) => (
                       <th
                         key={`${item}-${index}`}
-                        style={{ padding: 10, textAlign: "left", fontSize: 12, color: "#6B7280" }}
+                        style={{ padding: 10, textAlign: "left", fontSize: 12 }}
                       >
                         {item}
                       </th>
@@ -2788,7 +2766,7 @@ export default function KhachHang() {
                   {sortedCustomers.map((item) => {
                     const warning = item.debtLimit > 0 && item.debt >= item.debtLimit;
                     return (
-                      <tr key={item.id} style={{ borderBottom: "1px solid #eee" }}>
+                      <tr key={item.id} style={{ borderBottom: "1px solid var(--bo-line)" }}>
                         <td style={{ padding: 10 }}>
                           <SoftBox display="flex" alignItems="flex-start" gap={1} minWidth={190}>
                             <CustomerThumbnail customer={item} />
@@ -2812,7 +2790,7 @@ export default function KhachHang() {
                         <td style={{ padding: 10, fontSize: 13 }}>
                           {item.phone}
                           <br />
-                          <span style={{ color: "#6B7280" }}>{item.email || "—"}</span>
+                          <span style={{ color: "var(--bo-muted)" }}>{item.email || "—"}</span>
                         </td>
                         <td style={{ padding: 10 }}>
                           {badge(
@@ -2843,7 +2821,7 @@ export default function KhachHang() {
                         >
                           {money(item.debt)}
                           <br />
-                          <span style={{ fontSize: 11, color: "#6B7280" }}>
+                          <span style={{ fontSize: 11, color: "var(--bo-muted)" }}>
                             / {money(item.debtLimit)}
                           </span>
                           {warning && <Icon sx={{ fontSize: 16, ml: 0.5 }}>warning</Icon>}

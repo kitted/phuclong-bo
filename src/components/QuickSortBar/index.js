@@ -41,6 +41,8 @@ export default function QuickSortBar({
               component="button"
               type="button"
               aria-pressed={active}
+              className="bo-glass-control"
+              style={{ "--bo-selection-color": color }}
               onClick={() => onChange(option.value)}
               display="flex"
               alignItems="center"
@@ -53,21 +55,13 @@ export default function QuickSortBar({
               sx={{
                 width: { xs: "100%", sm: "auto" },
                 minWidth: { sm: compact ? 88 : 108 },
-                border: `1px solid ${active ? color : "#dbe2ea"}`,
-                bgcolor: active ? `${color}14` : "#fff",
-                color: active ? color : "#526271",
+                color: active ? "var(--bo-ink)" : "var(--bo-muted)",
                 fontFamily: "inherit",
                 fontSize: compact ? 11.5 : 12,
                 fontWeight: active ? 800 : 600,
                 lineHeight: 1.2,
                 whiteSpace: "nowrap",
                 cursor: "pointer",
-                boxShadow: active ? `0 3px 10px ${color}1f` : "none",
-                transition: "border-color .16s ease, background .16s ease, color .16s ease",
-                "&:focus-visible": {
-                  outline: `3px solid ${color}30`,
-                  outlineOffset: 2,
-                },
               }}
             >
               {option.icon && (
