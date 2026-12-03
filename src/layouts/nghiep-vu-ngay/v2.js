@@ -12,6 +12,7 @@ import SoftButton from "components/SoftButton";
 import SoftInput from "components/SoftInput";
 import SoftTypography from "components/SoftTypography";
 import EntityThumbnail from "components/EntityThumbnail";
+import WorkspaceGlyph from "components/WorkspaceGlyph";
 import PrintPreviewDialog from "components/PrintPreviewDialog";
 import { DailyReportService } from "services/dailyOperationsService";
 import WarrantyReturnService from "services/warrantyReturnService";
@@ -384,7 +385,7 @@ function DailyReportTab() {
             ].map(([label, value, icon, background]) => (
               <Grid item xs={6} md key={label}>
                 <SoftBox surface="featured" p={1.5} borderRadius={2} bgcolor={background} height="100%">
-                  <Icon fontSize="small">{icon}</Icon>
+                  <WorkspaceGlyph>{icon}</WorkspaceGlyph>
                   <SoftTypography variant="caption" color="text" display="block">
                     {label}
                   </SoftTypography>
@@ -681,13 +682,17 @@ function DailyWarrantyTab() {
         ].map(([label, value, icon, background, color]) => (
           <Grid item xs={6} md={3} key={label}>
             <SoftBox p={1.5} borderRadius={2} bgcolor={background} height="100%">
-              <Icon sx={{ color }}>{icon}</Icon>
-              <SoftTypography variant="caption" color="text" display="block">
-                {label}
-              </SoftTypography>
-              <SoftTypography variant="h5" fontWeight="bold" sx={{ color }}>
-                {value}
-              </SoftTypography>
+              <SoftBox display="flex" gap={1.25} alignItems="center">
+                <WorkspaceGlyph color={color}>{icon}</WorkspaceGlyph>
+                <SoftBox>
+                  <SoftTypography variant="caption" color="text" display="block">
+                    {label}
+                  </SoftTypography>
+                  <SoftTypography variant="h5" fontWeight="bold" sx={{ color }}>
+                    {value}
+                  </SoftTypography>
+                </SoftBox>
+              </SoftBox>
             </SoftBox>
           </Grid>
         ))}
@@ -868,7 +873,7 @@ function TruckInventoryImageTab() {
             ].map(([label, value, icon, background]) => (
               <Grid item xs={12} md={4} key={label}>
                 <SoftBox p={1.5} borderRadius={2} bgcolor={background} height="100%">
-                  <Icon>{icon}</Icon>
+                  <WorkspaceGlyph>{icon}</WorkspaceGlyph>
                   <SoftTypography variant="caption" color="text" display="block">
                     {label}
                   </SoftTypography>
@@ -943,17 +948,7 @@ export default function DailyOperationsV2() {
           borderRadius={3}
         >
           <SoftBox display="flex" alignItems="center" gap={1.5}>
-            <SoftBox
-              width={{ xs: 48, md: 58 }}
-              height={{ xs: 48, md: 58 }}
-              borderRadius={2.5}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              sx={{ bgcolor: "var(--bo-selected)", flexShrink: 0 }}
-            >
-              <Icon sx={{ color: "var(--bo-accent)", fontSize: { xs: 28, md: 34 } }}>today</Icon>
-            </SoftBox>
+            <WorkspaceGlyph>today</WorkspaceGlyph>
             <SoftBox>
               <SoftTypography component="h1" variant="h4" fontWeight="bold">
                 Nghiệp vụ trong ngày
@@ -1035,7 +1030,9 @@ export default function DailyOperationsV2() {
                     "&:focus-visible": { outline: "3px solid #90caf9", outlineOffset: 2 },
                   }}
                 >
-                  <Icon>{group.icon}</Icon>
+                  <WorkspaceGlyph color={selected ? "var(--bo-accent)" : "var(--bo-muted)"}>
+                    {group.icon}
+                  </WorkspaceGlyph>
                   <SoftBox minWidth={0}>
                     <SoftTypography variant="button" fontWeight="bold" display="block">
                       {group.title}
@@ -1096,17 +1093,7 @@ export default function DailyOperationsV2() {
                       },
                     }}
                   >
-                    <SoftBox
-                      width={36}
-                      height={36}
-                      borderRadius={1.5}
-                      display="flex"
-                      alignItems="center"
-                      justifyContent="center"
-                      sx={{ bgcolor: section.background, color: section.color, flexShrink: 0 }}
-                    >
-                      <Icon>{section.icon}</Icon>
-                    </SoftBox>
+                    <WorkspaceGlyph color={section.color}>{section.icon}</WorkspaceGlyph>
                     <SoftBox minWidth={0} flex={1}>
                       <SoftTypography
                         variant="button"
@@ -1147,17 +1134,7 @@ export default function DailyOperationsV2() {
               borderBottom: `1px solid ${activeSection.color}22`,
             }}
           >
-            <SoftBox
-              width={42}
-              height={42}
-              borderRadius={2}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              sx={{ bgcolor: "#fff", color: activeSection.color, flexShrink: 0 }}
-            >
-              <Icon>{activeSection.icon}</Icon>
-            </SoftBox>
+            <WorkspaceGlyph color={activeSection.color}>{activeSection.icon}</WorkspaceGlyph>
             <SoftBox minWidth={0}>
               <SoftTypography variant="h6" fontWeight="bold">
                 {activeSection.title}

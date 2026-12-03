@@ -377,6 +377,7 @@ function TonKho() {
                 gap={2}
               >
                 <SoftBox
+                  surface="glyph"
                   sx={{
                     width: 44,
                     height: 44,
@@ -446,6 +447,7 @@ function TonKho() {
               >
                 <SoftBox display="flex" alignItems="center" gap={{ xs: 0.65, sm: 1 }}>
                   <SoftBox
+                    surface="glyph"
                     width={{ xs: 34, sm: 40 }}
                     height={{ xs: 34, sm: 40 }}
                     borderRadius={1.7}

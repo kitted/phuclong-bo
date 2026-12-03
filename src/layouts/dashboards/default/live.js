@@ -11,6 +11,7 @@ import SoftInput from "components/SoftInput";
 import SoftTypography from "components/SoftTypography";
 import EntityThumbnail from "components/EntityThumbnail";
 import QuickSortBar from "components/QuickSortBar";
+import WorkspaceGlyph from "components/WorkspaceGlyph";
 import { DashboardAnalyticsService } from "services/analyticsService";
 import { toast } from "react-toastify";
 import { Doughnut, Line } from "react-chartjs-2";
@@ -67,17 +68,7 @@ function Kpi({ title, value, icon, color, change }) {
         gap={1.5}
         alignItems="center"
       >
-        <SoftBox
-          width={46}
-          height={46}
-          borderRadius={2}
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-          sx={{ background: `${color}18` }}
-        >
-          <Icon sx={{ color }}>{icon}</Icon>
-        </SoftBox>
+        <WorkspaceGlyph color={color}>{icon}</WorkspaceGlyph>
         <SoftBox flex={1}>
           <SoftTypography variant="caption" color="text">
             {title}

@@ -19,9 +19,10 @@ function MiniStatisticsCard({ bgColor, title, count, percentage, icon, direction
             {direction === "left" ? (
               <Grid item>
                 <SoftBox
+                  surface="glyph"
                   variant="gradient"
                   bgColor={bgColor === "white" ? icon.color : "white"}
-                  color={bgColor === "white" ? "white" : "dark"}
+                  color={bgColor === "white" ? icon.color : "white"}
                   width="3rem"
                   height="3rem"
                   borderRadius="md"
@@ -62,9 +63,10 @@ function MiniStatisticsCard({ bgColor, title, count, percentage, icon, direction
             {direction === "right" ? (
               <Grid item xs={4}>
                 <SoftBox
+                  surface="glyph"
                   variant="gradient"
                   bgColor={bgColor === "white" ? icon.color : "white"}
-                  color={bgColor === "white" ? "white" : "dark"}
+                  color={bgColor === "white" ? icon.color : "white"}
                   width="3rem"
                   height="3rem"
                   marginLeft="auto"

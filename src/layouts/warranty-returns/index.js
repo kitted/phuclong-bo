@@ -16,6 +16,7 @@ import SoftButton from "components/SoftButton";
 import SoftInput from "components/SoftInput";
 import SoftTypography from "components/SoftTypography";
 import EntityThumbnail from "components/EntityThumbnail";
+import WorkspaceGlyph from "components/WorkspaceGlyph";
 import { ProductService, TruckService } from "services/warehouseService";
 import WarrantyReturnService from "services/warrantyReturnService";
 import { toast } from "react-toastify";
@@ -403,6 +404,7 @@ function CreateWarrantyDialog({ open, onClose, onSaved }) {
                     >
                       <SoftBox display="flex" gap={1.25} alignItems="center">
                         <SoftBox
+                          surface="glyph"
                           width={48}
                           height={48}
                           borderRadius={2}
@@ -411,7 +413,7 @@ function CreateWarrantyDialog({ open, onClose, onSaved }) {
                           justifyContent="center"
                           sx={{
                             bgcolor: selected ? "#1976d2" : "#eef2f7",
-                            color: selected ? "#fff" : "#52606d",
+                            color: selected ? "var(--bo-accent)" : "var(--bo-muted)",
                           }}
                         >
                           <Icon>{value === "WAREHOUSE" ? "warehouse" : "local_shipping"}</Icon>
@@ -1084,17 +1086,7 @@ export default function WarrantyReturns() {
                 }}
               >
                 <SoftBox display="flex" gap={1.25} alignItems="center">
-                  <SoftBox
-                    width={42}
-                    height={42}
-                    borderRadius={2}
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                    sx={{ bgcolor: "#fff", color }}
-                  >
-                    <Icon>{icon}</Icon>
-                  </SoftBox>
+                  <WorkspaceGlyph color={color}>{icon}</WorkspaceGlyph>
                   <SoftBox>
                     <SoftTypography variant="caption" color="text" fontWeight="bold">
                       {label}

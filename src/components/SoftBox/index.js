@@ -17,7 +17,7 @@ const SoftBox = forwardRef(
       {...rest}
       data-bo-control={rest.component === "button" ? "" : undefined}
       data-bo-panel={
-        surface === "solid"
+        surface === "solid" || surface === "glyph"
           ? undefined
           : surface ||
             (isWorkspacePanel({ ...rest, variant, bgColor, bgcolor, borderRadius, shadow, sx })
@@ -27,6 +27,9 @@ const SoftBox = forwardRef(
       sx={[
         ...(bgcolor === undefined ? [] : [workspaceSx({ bgcolor })]),
         ...(Array.isArray(sx) ? workspaceSx(sx) : sx ? [workspaceSx(sx)] : []),
+        ...(surface === "glyph"
+          ? [{ background: "none", boxShadow: "none", borderColor: "transparent", flexShrink: 0 }]
+          : []),
       ]}
       ref={ref}
       ownerState={{ variant, bgColor, color, opacity, borderRadius, shadow }}
@@ -52,7 +55,7 @@ SoftBox.propTypes = {
   opacity: PropTypes.number,
   borderRadius: PropTypes.string,
   shadow: PropTypes.string,
-  surface: PropTypes.oneOf(["glass", "featured", "solid"]),
+  surface: PropTypes.oneOf(["glass", "featured", "solid", "glyph"]),
 };
 
 export default SoftBox;

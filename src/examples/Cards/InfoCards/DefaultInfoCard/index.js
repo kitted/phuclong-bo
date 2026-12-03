@@ -15,11 +15,12 @@ function DefaultInfoCard({ color, icon, title, description, value }) {
     <Card>
       <SoftBox p={2} mx={3} display="flex" justifyContent="center">
         <SoftBox
+          surface="glyph"
           display="grid"
           justifyContent="center"
           alignItems="center"
           bgColor={color}
-          color="white"
+          color={color}
           width="4rem"
           height="4rem"
           shadow="md"

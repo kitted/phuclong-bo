@@ -870,6 +870,7 @@ function DeletedCustomersModal({ open, onClose, onRestored }) {
         >
           <SoftBox display="flex" alignItems="center" gap={1.25} minWidth={0}>
             <SoftBox
+              surface="glyph"
               width={42}
               height={42}
               borderRadius={2}

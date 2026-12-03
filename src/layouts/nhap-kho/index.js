@@ -450,6 +450,7 @@ function NhapKho() {
           >
             <SoftBox display="flex" alignItems="center" gap={1.25} minWidth={0}>
               <SoftBox
+                surface="glyph"
                 width={44}
                 height={44}
                 borderRadius={2}

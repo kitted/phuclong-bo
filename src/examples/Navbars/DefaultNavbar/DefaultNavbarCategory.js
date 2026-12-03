@@ -12,13 +12,14 @@ function DefaultNavbarCategory({ color, icon, title }) {
   return (
     <SoftBox width="100%" display="flex" alignItems="center" py={1}>
       <SoftBox
+        surface="glyph"
         display="flex"
         justifyContent="center"
         alignItems="center"
         width="1.5rem"
         height="1.5rem"
         borderRadius="md"
-        color="white"
+        color={color}
         bgColor={color}
         variant="gradient"
         mr={1}

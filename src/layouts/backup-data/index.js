@@ -529,6 +529,7 @@ export default function BackupData() {
                 <SoftBox p={{ xs: 2, md: 2.5 }}>
                   <SoftBox display="flex" alignItems="center" gap={1} mb={1.5}>
                     <SoftBox
+                      surface="glyph"
                       width={44}
                       height={44}
                       borderRadius={2}
@@ -870,6 +871,7 @@ export default function BackupData() {
               <Card sx={{ height: "100%" }}>
                 <SoftBox p={3}>
                   <SoftBox
+                    surface="glyph"
                     width={52}
                     height={52}
                     borderRadius={2}
@@ -1480,6 +1482,7 @@ export default function BackupData() {
                   >
                     <SoftBox display="flex" alignItems="center" gap={1}>
                       <SoftBox
+                        surface="glyph"
                         width={46}
                         height={46}
                         borderRadius={2}

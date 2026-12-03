@@ -17,11 +17,11 @@ function mockViewport(matches) {
   return media;
 }
 
-function Sample({ label = "Hàng hóa", rows = ["Dầu nhớt"], keep = false }) {
+function Sample({ label = "Hàng hóa", rows = ["Dầu nhớt"], mode }) {
   return (
     <>
       <ResponsiveTableCards />
-      <table data-mobile-table={keep ? "keep" : undefined}>
+      <table data-mobile-table={mode}>
         <thead>
           <tr>
             <th>{label}</th>
@@ -65,9 +65,9 @@ test("keeps mobile labels in sync with inserted rows and header text changes", a
   });
 });
 
-test("leaves document preview tables intact on compact screens", () => {
+test.each(["keep", "scroll"])("leaves %s tables intact on compact screens", (mode) => {
   mockViewport(true);
-  render(<Sample keep />);
+  render(<Sample mode={mode} />);
   expect(screen.getByRole("cell").hasAttribute("data-label")).toBe(false);
   expect(screen.getByRole("table").classList.contains("admin-responsive-table")).toBe(false);
 });

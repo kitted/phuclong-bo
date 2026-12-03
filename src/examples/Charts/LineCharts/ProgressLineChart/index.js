@@ -25,6 +25,7 @@ function ProgressLineChart({ color, icon, title, count, progress, height, chart 
     <Card>
       <SoftBox display="flex" alignItems="center" pt={2} px={2}>
         <SoftBox
+          surface="glyph"
           width="3rem"
           height="3rem"
           display="grid"
@@ -32,7 +33,7 @@ function ProgressLineChart({ color, icon, title, count, progress, height, chart 
           alignItems="center"
           borderRadius="md"
           shadow="md"
-          color="white"
+          color={color}
           bgColor={color}
           variant="gradient"
         >

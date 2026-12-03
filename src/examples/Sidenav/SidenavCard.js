@@ -23,6 +23,7 @@ function SidenavCard() {
     <Card sx={(theme) => card(theme, { miniSidenav })}>
       <CardContent sx={(theme) => cardContent(theme, { sidenavColor })}>
         <SoftBox
+          surface="glyph"
           bgColor="white"
           width="2rem"
           height="2rem"

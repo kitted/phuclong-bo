@@ -37,59 +37,28 @@ function collapseItem(theme, ownerState) {
 }
 
 function collapseIconBox(theme, ownerState) {
-  const { palette, transitions, breakpoints, boxShadows, borders, functions } = theme;
-  const { active, transparentSidenav, sidenavColor } = ownerState;
-
-  const { white, info, light, gradients } = palette;
-  const { md } = boxShadows;
-  const { borderRadius } = borders;
+  const { transitions, functions } = theme;
+  const { active } = ownerState;
   const { pxToRem } = functions;
 
   return {
-    background: () => {
-      if (active) {
-        return sidenavColor === "default" ? info.main : palette[sidenavColor].main;
-      }
-
-      return light.main;
-    },
     minWidth: pxToRem(32),
     minHeight: pxToRem(32),
-    borderRadius: borderRadius.md,
     display: "grid",
     placeItems: "center",
-    boxShadow: md,
     transition: transitions.create("margin", {
       easing: transitions.easing.easeInOut,
       duration: transitions.duration.standard,
     }),
 
-    [breakpoints.up("xl")]: {
-      background: () => {
-        let background;
-
-        if (!active) {
-          background = transparentSidenav ? white.main : light.main;
-        } else if (sidenavColor === "default") {
-          background = info.main;
-        } else if (sidenavColor === "warning") {
-          background = gradients.warning.main;
-        } else {
-          background = palette[sidenavColor].main;
-        }
-
-        return background;
-      },
-    },
-
     "& svg, svg g": {
-      fill: active ? white.main : gradients.dark.state,
+      fill: active ? "var(--bo-accent)" : "var(--bo-muted)",
     },
   };
 }
 
-const collapseIcon = ({ palette: { white, gradients } }, { active }) => ({
-  color: active ? white.main : gradients.dark.state,
+const collapseIcon = (_theme, { active }) => ({
+  color: active ? "var(--bo-accent)" : "var(--bo-muted)",
 });
 
 function collapseText(theme, ownerState) {

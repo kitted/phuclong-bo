@@ -132,6 +132,7 @@ export default function WebsiteProducts() {
                         />
                       ) : (
                         <SoftBox
+                          surface="glyph"
                           width={88}
                           height={88}
                           display="flex"

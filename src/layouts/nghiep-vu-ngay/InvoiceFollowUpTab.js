@@ -33,8 +33,13 @@ import {
   saveInvoiceImage,
 } from "utils/invoicePrint";
 import { downloadInvoiceFollowUpImage } from "utils/invoiceFollowUpImage";
+import { sortFollowUpRowsByCreation } from "./invoiceFollowUpSort";
 
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
+const quickNotes = [
+  { label: "Có tim hoá đơn", icon: "favorite_border" },
+  { label: "Chặn tin nhắn người lạ", icon: "block" },
+];
 const unwrap = (response) => response?.data?.data ?? response?.data ?? response;
 const listOf = (response) => {
   const value = unwrap(response);
@@ -81,27 +86,34 @@ const timeText = (value) =>
       })
     : "Chưa cập nhật";
 
-const selectSx = {
-  minWidth: 132,
-  height: 34,
-  fontSize: 13,
-  bgcolor: "#fff",
-  "& .MuiSelect-select": { py: 0.75, px: 1 },
+const toneColors = {
+  success: ["#195523", "#e5f4e8", "#a4cdae", "#b4edbf", "#203b32", "#537b65"],
+  warning: ["#854104", "#fff2da", "#dfbe7b", "#ffd39a", "#423526", "#8d6942"],
+  info: ["#124d90", "#e4f1ff", "#aac8ed", "#b4dcff", "#233d57", "#537da7"],
+  neutral: ["#3b4e64", "#edf2f7", "#bccada", "#d1ddeb", "#27384b", "#536b85"],
+  purple: ["#633090", "#f2e8fb", "#cdb1e7", "#e5c7ff", "#3a2f50", "#785f96"],
+  teal: ["#075b50", "#e1f4ef", "#a6d3c6", "#9ce6d5", "#1c3e3b", "#477f75"],
+  error: ["#962637", "#ffe8eb", "#e7adb6", "#ffc2cc", "#482c3b", "#995d70"],
 };
 const selectTones = {
-  CONNECTED: { color: "#1b5e20", background: "#e8f5e9", border: "#81c784" },
-  NOT_CONNECTED: { color: "#b45309", background: "#fff8e1", border: "#f6c453" },
-  SENT: { color: "#1b5e20", background: "#e8f5e9", border: "#81c784" },
-  NOT_SENT: { color: "#b45309", background: "#fff8e1", border: "#f6c453" },
-  DO_NOT_SEND: { color: "#475569", background: "#f1f5f9", border: "#94a3b8" },
-  ZALO: { color: "#1565c0", background: "#e3f2fd", border: "#64b5f6" },
-  PHONE: { color: "#6a1b9a", background: "#f3e5f5", border: "#ba68c8" },
-  SMS: { color: "#00695c", background: "#e0f2f1", border: "#4db6ac" },
-  NONE: { color: "#64748b", background: "#f8fafc", border: "#cbd5e1" },
-  INTERACTED: { color: "#1b5e20", background: "#e8f5e9", border: "#81c784" },
-  CANCELLED: { color: "#b91c1c", background: "#ffebee", border: "#ef9a9a" },
-  WAITING: { color: "#b45309", background: "#fff8e1", border: "#f6c453" },
-  CONTACT_AGAIN: { color: "#6a1b9a", background: "#f3e5f5", border: "#ba68c8" },
+  CONNECTED: "success",
+  NOT_CONNECTED: "warning",
+  SENT: "success",
+  NOT_SENT: "warning",
+  DO_NOT_SEND: "neutral",
+  ZALO: "info",
+  PHONE: "purple",
+  SMS: "teal",
+  NONE: "neutral",
+  INTERACTED: "success",
+  CANCELLED: "error",
+  WAITING: "warning",
+  CONTACT_AGAIN: "purple",
+};
+const getTone = (theme, tone) => {
+  const offset = theme.palette.mode === "dark" ? 3 : 0;
+  const colors = toneColors[tone] || toneColors.neutral;
+  return { ink: colors[offset], fill: colors[offset + 1], edge: colors[offset + 2] };
 };
 const interactionTone = (value) =>
   ({
@@ -110,55 +122,66 @@ const interactionTone = (value) =>
     "Đã xem, chưa phản hồi": selectTones.WAITING,
     "Cần liên hệ lại": selectTones.CONTACT_AGAIN,
   }[value] || selectTones.NONE);
-const statusSelectSx = (tone = selectTones.NONE) => ({
-  ...selectSx,
-  width: "100%",
-  minWidth: 0,
-  height: 32,
-  color: `${tone.color} !important`,
-  backgroundColor: `${tone.background} !important`,
-  fontWeight: 700,
-  transition: "background-color 150ms ease, border-color 150ms ease",
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: tone.border },
-  "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: tone.color },
-  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-    borderColor: tone.color,
-    borderWidth: 2,
-  },
-  "& .MuiSelect-icon": { color: tone.color },
-  "& .MuiSelect-select": {
-    py: "4px !important",
-    px: "7px !important",
-    color: `${tone.color} !important`,
-    backgroundColor: `${tone.background} !important`,
-  },
-});
-const statusValue = (label, tone = selectTones.NONE) => (
+const statusSelectSx = (tone) => (theme) => {
+  const { ink, fill, edge } = getTone(theme, tone);
+  return {
+    width: "100%",
+    minWidth: 0,
+    minHeight: 34,
+    fontSize: 13,
+    "&.MuiInputBase-root": {
+      color: ink,
+      backgroundColor: `${fill} !important`,
+      backgroundImage: "none !important",
+      "--bo-field-border": edge,
+    },
+    "& .MuiOutlinedInput-notchedOutline": { borderColor: edge },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: ink },
+    "& .MuiSelect-icon, & .MuiSelect-icon.Mui-disabled": { color: ink },
+    "& .MuiSelect-select": {
+      py: "5px !important",
+      pl: "8px !important",
+      pr: "28px !important",
+      background: "transparent !important",
+      whiteSpace: "normal",
+      lineHeight: 1.25,
+      color: `${ink} !important`,
+      WebkitTextFillColor: `${ink} !important`,
+    },
+  };
+};
+const statusValue = (label) => (
   <SoftBox
     component="span"
     display="flex"
     alignItems="center"
     gap={0.65}
     minWidth={0}
-    sx={{ color: `${tone.color} !important`, fontWeight: "700 !important" }}
+    sx={{ color: "inherit", fontWeight: 700 }}
   >
     <SoftBox
       component="span"
       width={8}
       height={8}
       borderRadius="50%"
-      sx={{ bgcolor: tone.color, flexShrink: 0 }}
+      sx={{ bgcolor: "currentColor", flexShrink: 0 }}
     />
-    <SoftBox component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis" }}>
-      {label}
-    </SoftBox>
+    {label}
   </SoftBox>
 );
-const statusMenuSx = (tone = selectTones.NONE) => ({
-  color: tone.color,
-  "&.Mui-selected": { bgcolor: `${tone.background} !important` },
-  "&.Mui-selected:hover": { bgcolor: `${tone.background} !important` },
-});
+const statusMenuSx = (tone) => (theme) => {
+  const { ink, fill, edge } = getTone(theme, tone);
+  return {
+    minHeight: 38,
+    fontSize: 13,
+    whiteSpace: "normal",
+    "&.MuiMenuItem-root, &.Mui-selected": { color: ink },
+    "&.Mui-selected, &.Mui-focusVisible, &:hover": {
+      background: `${fill} !important`,
+      boxShadow: `inset 0 0 0 1px ${edge}`,
+    },
+  };
+};
 const draftFieldSx = {
   "& .MuiInputBase-root": {
     display: "flex !important",
@@ -378,24 +401,30 @@ export default function InvoiceFollowUpTab() {
 
   const visibleRows = useMemo(() => {
     const keywords = normalizeSearch(search).split(" ").filter(Boolean);
-    return data.filter((row) => {
-      if (filter === "NOT_SENT" && row.invoiceStatus !== "NOT_SENT") return false;
-      if (filter === "DO_NOT_SEND" && row.invoiceStatus !== "DO_NOT_SEND") return false;
-      if (filter === "FOLLOW_UP" && !row.needsFollowUp) return false;
-      if (filter === "INTERACTED" && !row.interaction) return false;
-      if (filter === "DIFFICULT" && !row.difficultCustomer) return false;
-      if (!keywords.length) return true;
-      const haystack = normalizeSearch(
-        [row.customerCode, row.customerName, row.phone, row.invoiceCode, row.salespersonName].join(
-          " "
-        )
-      );
-      const compactHaystack = haystack.replace(/\s/g, "");
-      return keywords.every(
-        (keyword) =>
-          haystack.includes(keyword) || compactHaystack.includes(keyword.replace(/\s/g, ""))
-      );
-    });
+    return sortFollowUpRowsByCreation(
+      data.filter((row) => {
+        if (filter === "NOT_SENT" && row.invoiceStatus !== "NOT_SENT") return false;
+        if (filter === "DO_NOT_SEND" && row.invoiceStatus !== "DO_NOT_SEND") return false;
+        if (filter === "FOLLOW_UP" && !row.needsFollowUp) return false;
+        if (filter === "INTERACTED" && !row.interaction) return false;
+        if (filter === "DIFFICULT" && !row.difficultCustomer) return false;
+        if (!keywords.length) return true;
+        const haystack = normalizeSearch(
+          [
+            row.customerCode,
+            row.customerName,
+            row.phone,
+            row.invoiceCode,
+            row.salespersonName,
+          ].join(" ")
+        );
+        const compactHaystack = haystack.replace(/\s/g, "");
+        return keywords.every(
+          (keyword) =>
+            haystack.includes(keyword) || compactHaystack.includes(keyword.replace(/\s/g, ""))
+        );
+      })
+    );
   }, [data, filter, search]);
   const currentSummary = useMemo(
     () => ({
@@ -772,21 +801,27 @@ export default function InvoiceFollowUpTab() {
         display="grid"
         gap={1}
         mb={2}
-        sx={{ gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(6,1fr)" } }}
+        sx={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 128px), 1fr))" }}
       >
         {[
-          ["Tổng hóa đơn", currentSummary.total, "#eef6ff", "#1565c0"],
-          ["Đã gửi", currentSummary.sent, "#e8f5e9", "#2e7d32"],
-          ["Chưa gửi", currentSummary.notSent, "#fff8e1", "#ed6c02"],
-          ["Không gửi", currentSummary.doNotSend, "#f1f5f9", "#475569"],
-          ["Quá 24 giờ", currentSummary.needsFollowUp, "#ffebee", "#c62828"],
-          ["Khách hàng khó", currentSummary.difficultCustomer, "#fce8e8", "#b71c1c"],
-        ].map(([label, value, background, color]) => (
-          <SoftBox key={label} p={1.5} borderRadius={2} sx={{ bgcolor: background }}>
+          ["Tổng hóa đơn", currentSummary.total, "info"],
+          ["Đã gửi", currentSummary.sent, "success"],
+          ["Chưa gửi", currentSummary.notSent, "warning"],
+          ["Không gửi", currentSummary.doNotSend, "neutral"],
+          ["Quá 24 giờ", currentSummary.needsFollowUp, "error"],
+          ["Khách hàng khó", currentSummary.difficultCustomer, "error"],
+        ].map(([label, value, tone]) => (
+          <SoftBox key={label} p={1.5} surface="glass">
             <SoftTypography variant="caption" color="text">
               {label}
             </SoftTypography>
-            <SoftTypography variant="h5" fontWeight="bold" sx={{ color }}>
+            <SoftTypography
+              variant="h5"
+              fontWeight="bold"
+              sx={(theme) => ({
+                color: getTone(theme, tone).ink,
+              })}
+            >
               {value}
             </SoftTypography>
           </SoftBox>
@@ -829,18 +864,16 @@ export default function InvoiceFollowUpTab() {
       </SoftBox>
 
       <SoftTypography variant="caption" color="text" display="block" mb={0.75}>
-        Hiển thị {visibleRows.length}/{data.length} hóa đơn
+        Hiển thị {visibleRows.length}/{data.length} chứng từ · Mới tạo trước
       </SoftTypography>
 
-      <TableContainer
-        sx={{ border: "1px solid #cbd5e1", borderRadius: 2, maxHeight: "68vh", width: "100%" }}
-      >
+      <TableContainer sx={{ width: "100%", overflowX: "auto" }}>
         <Table
-          stickyHeader
+          data-mobile-table="scroll"
           size="small"
           sx={{
-            width: { xs: 1180, lg: "100%" },
-            minWidth: { xs: 1180, lg: "100%" },
+            width: "100%",
+            minWidth: 1180,
             tableLayout: "fixed",
             borderCollapse: "separate",
           }}
@@ -1023,20 +1056,17 @@ export default function InvoiceFollowUpTab() {
                         inputProps={{ "aria-label": "Trạng thái kết bạn Zalo" }}
                         sx={statusSelectSx(selectTones[row.zaloStatus])}
                         renderValue={(value) =>
-                          statusValue(
-                            value === "CONNECTED" ? "Zalo: Đã KB" : "Zalo: Chưa KB",
-                            selectTones[value]
-                          )
+                          statusValue(value === "CONNECTED" ? "Zalo: Đã KB" : "Zalo: Chưa KB")
                         }
                       >
                         <MenuItem
                           value="NOT_CONNECTED"
                           sx={statusMenuSx(selectTones.NOT_CONNECTED)}
                         >
-                          {statusValue("Zalo: Chưa KB", selectTones.NOT_CONNECTED)}
+                          {statusValue("Zalo: Chưa KB")}
                         </MenuItem>
                         <MenuItem value="CONNECTED" sx={statusMenuSx(selectTones.CONNECTED)}>
-                          {statusValue("Zalo: Đã KB", selectTones.CONNECTED)}
+                          {statusValue("Zalo: Đã KB")}
                         </MenuItem>
                       </Select>
                       <Select
@@ -1046,10 +1076,7 @@ export default function InvoiceFollowUpTab() {
                         inputProps={{ "aria-label": "Trạng thái gửi hóa đơn" }}
                         sx={statusSelectSx(selectTones[row.invoiceStatus])}
                         renderValue={(value) =>
-                          statusValue(
-                            `HĐ: ${invoiceStatusLabels[value] || "Chưa gửi"}`,
-                            selectTones[value]
-                          )
+                          statusValue(`HĐ: ${invoiceStatusLabels[value] || "Chưa gửi"}`)
                         }
                       >
                         {[
@@ -1058,7 +1085,7 @@ export default function InvoiceFollowUpTab() {
                           ["DO_NOT_SEND", "HĐ: Không gửi"],
                         ].map(([value, label]) => (
                           <MenuItem key={value} value={value} sx={statusMenuSx(selectTones[value])}>
-                            {statusValue(label, selectTones[value])}
+                            {statusValue(label)}
                           </MenuItem>
                         ))}
                       </Select>
@@ -1077,10 +1104,7 @@ export default function InvoiceFollowUpTab() {
                         }}
                         sx={statusSelectSx(selectTones[row.interactionChannel || "ZALO"])}
                         renderValue={(value) =>
-                          statusValue(
-                            `Kênh: ${interactionChannelLabels[value] || "Zalo"}`,
-                            selectTones[value]
-                          )
+                          statusValue(`Kênh: ${interactionChannelLabels[value] || "Zalo"}`)
                         }
                       >
                         {[
@@ -1089,7 +1113,7 @@ export default function InvoiceFollowUpTab() {
                           ["SMS", "Kênh: SMS"],
                         ].map(([value, label]) => (
                           <MenuItem key={value} value={value} sx={statusMenuSx(selectTones[value])}>
-                            {statusValue(label, selectTones[value])}
+                            {statusValue(label)}
                           </MenuItem>
                         ))}
                       </Select>
@@ -1115,9 +1139,7 @@ export default function InvoiceFollowUpTab() {
                           },
                         }}
                         sx={statusSelectSx(interactionTone(row.interaction))}
-                        renderValue={(value) =>
-                          statusValue(value || "Chưa cập nhật", interactionTone(value))
-                        }
+                        renderValue={(value) => statusValue(value || "Chưa cập nhật")}
                       >
                         {[
                           "",
@@ -1131,7 +1153,7 @@ export default function InvoiceFollowUpTab() {
                             value={value}
                             sx={statusMenuSx(interactionTone(value))}
                           >
-                            {statusValue(value || "Chưa cập nhật", interactionTone(value))}
+                            {statusValue(value || "Chưa cập nhật")}
                           </MenuItem>
                         ))}
                       </Select>
@@ -1142,7 +1164,7 @@ export default function InvoiceFollowUpTab() {
                       size="small"
                       value={row.phone || ""}
                       onChange={(event) => edit(key, "phone", event.target.value)}
-                      disabled={book.isFinalized}
+                      InputProps={{ readOnly: book.isFinalized }}
                       sx={{ width: "100%" }}
                     />
                   </TableCell>
@@ -1153,10 +1175,38 @@ export default function InvoiceFollowUpTab() {
                       maxRows={2}
                       value={row.note || ""}
                       onChange={(event) => edit(key, "note", event.target.value)}
-                      disabled={book.isFinalized}
+                      InputProps={{ readOnly: book.isFinalized }}
                       placeholder="Nhập ghi chú..."
                       sx={{ width: "100%" }}
                     />
+                    {!book.isFinalized &&
+                      quickNotes
+                        .filter(({ label }) => !(row.note || "").includes(label))
+                        .map(({ label, icon }) => (
+                          <Chip
+                            key={label}
+                            component="button"
+                            type="button"
+                            size="small"
+                            variant="outlined"
+                            label={label}
+                            icon={<Icon>{icon}</Icon>}
+                            aria-label={`Thêm ghi chú nhanh: ${label}`}
+                            sx={{
+                              mt: 0.5,
+                              mr: 0.5,
+                              maxWidth: "100%",
+                              height: "auto",
+                              minHeight: 24,
+                              color: "var(--bo-accent)",
+                              "& .MuiChip-label": { whiteSpace: "normal" },
+                            }}
+                            onClick={() => {
+                              const note = (row.note || "").trimEnd();
+                              edit(key, "note", note ? `${note}\n${label}` : label);
+                            }}
+                          />
+                        ))}
                     <SoftBox
                       display="flex"
                       alignItems="center"
@@ -1168,8 +1218,8 @@ export default function InvoiceFollowUpTab() {
                       borderRadius={1.25}
                       sx={{
                         cursor: book.isFinalized ? "default" : "pointer",
-                        bgcolor: row.difficultCustomer ? "#ffebee" : "#f8fafc",
-                        border: `1px solid ${row.difficultCustomer ? "#ef9a9a" : "#e2e8f0"}`,
+                        bgcolor: row.difficultCustomer ? "transparent" : "var(--bo-surface-raised)",
+                        border: "1px solid var(--bo-line)",
                       }}
                       onClick={() => {
                         if (!book.isFinalized)

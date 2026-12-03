@@ -15,7 +15,7 @@ import { defaultItemIconBox, defaultItemIcon } from "examples/Items/DefaultItem/
 
 const DefaultItem = forwardRef(({ color, icon, title, description, ...rest }, ref) => (
   <SoftBox {...rest} ref={ref} display="flex" alignItems="center">
-    <SoftBox sx={(theme) => defaultItemIconBox(theme, { color })}>
+    <SoftBox surface="glyph" sx={defaultItemIconBox}>
       <Icon fontSize="default" sx={(theme) => defaultItemIcon(theme, { color })}>
         {icon}
       </Icon>

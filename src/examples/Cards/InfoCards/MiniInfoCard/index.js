@@ -14,11 +14,12 @@ function MiniInfoCard({ color, icon, title, description }) {
     <Card>
       <SoftBox p={3}>
         <SoftBox
+          surface="glyph"
           display="grid"
           justifyContent="center"
           alignItems="center"
           bgColor={color}
-          color="white"
+          color={color}
           width="3rem"
           height="3rem"
           shadow="md"

@@ -58,6 +58,7 @@ function EntityThumbnail({ entity, type = "product", size = 42, radius, sx = {} 
 
   return (
     <SoftBox
+      surface="glyph"
       width={size}
       height={size}
       borderRadius={borderRadius}

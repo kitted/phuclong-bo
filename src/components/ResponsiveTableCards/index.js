@@ -9,7 +9,10 @@ const compactViewport = "(max-width: 1199.95px)";
 
 const prepareTable = (table) => {
   if (!(table instanceof HTMLTableElement)) return;
-  if (table.dataset.mobileTable === "keep" || table.closest('[data-mobile-table-scope="keep"]'))
+  if (
+    ["keep", "scroll"].includes(table.dataset.mobileTable) ||
+    table.closest('[data-mobile-table-scope="keep"]')
+  )
     return;
 
   const headers = Array.from(table.tHead?.rows[0]?.cells || [])

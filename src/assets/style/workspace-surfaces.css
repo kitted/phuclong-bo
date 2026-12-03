@@ -59,7 +59,9 @@
     color: var(--bo-ink);
   }
 
-  body :is(.MuiModal-root .MuiBackdrop-root, .swal2-container.swal2-backdrop-show) {
+  body
+    :is(.MuiModal-root
+      .MuiBackdrop-root:not(.MuiBackdrop-invisible), .swal2-container.swal2-backdrop-show) {
     background-color: var(--bo-backdrop-tint);
   }
 

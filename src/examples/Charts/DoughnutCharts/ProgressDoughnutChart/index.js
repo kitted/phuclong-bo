@@ -47,6 +47,7 @@ function ProgressDoughnutChart({ color, icon, title, count, height, chart }) {
         <SoftBox width="45%">
           <SoftBox display="flex" alignItems="center">
             <SoftBox
+              surface="glyph"
               width="3rem"
               height="3rem"
               display="grid"
@@ -54,7 +55,7 @@ function ProgressDoughnutChart({ color, icon, title, count, height, chart }) {
               alignItems="center"
               borderRadius="md"
               shadow="md"
-              color="white"
+              color={color}
               bgColor={color}
               variant="gradient"
             >

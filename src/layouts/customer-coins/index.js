@@ -46,13 +46,14 @@ function SummaryCard({ title, value, color = "info", icon }) {
     <Card sx={{ height: "100%" }}>
       <SoftBox p={2} display="flex" alignItems="center" gap={1.5}>
         <SoftBox
+          surface="glyph"
           width={42}
           height={42}
           borderRadius={2}
           display="flex"
           alignItems="center"
           justifyContent="center"
-          color="#fff"
+          color={color}
           bgColor={color}
         >
           <Icon>{icon}</Icon>

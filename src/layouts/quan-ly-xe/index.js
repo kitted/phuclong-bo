@@ -101,6 +101,7 @@ const ProductThumbnail = ({ product, size = 42 }) => {
     />
   ) : (
     <SoftBox
+      surface="glyph"
       width={size}
       height={size}
       borderRadius={2}
@@ -618,6 +619,7 @@ function TransferModal({ open, onClose, truck, type, onSaved }) {
         <SoftBox display="flex" justifyContent="space-between" alignItems="flex-start" gap={2}>
           <SoftBox display="flex" alignItems="center" gap={1.5}>
             <SoftBox
+              surface="glyph"
               width={46}
               height={46}
               borderRadius={2}
@@ -1127,6 +1129,7 @@ function TruckToTruckModal({ open, onClose, sourceTruck, onSaved }) {
         <SoftBox display="flex" justifyContent="space-between" alignItems="flex-start" gap={1.5}>
           <SoftBox display="flex" alignItems="center" gap={1.25} minWidth={0}>
             <SoftBox
+              surface="glyph"
               width={44}
               height={44}
               borderRadius={2}
@@ -2626,6 +2629,7 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
             <SoftBox display="flex" alignItems="flex-start" justifyContent="space-between" gap={2}>
               <SoftBox display="flex" alignItems="center" gap={1.5} minWidth={0}>
                 <SoftBox
+                  surface="glyph"
                   width={{ xs: 44, md: 50 }}
                   height={{ xs: 44, md: 50 }}
                   borderRadius={2}
@@ -3792,6 +3796,7 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                     >
                       <SoftBox display="flex" alignItems="flex-start" gap={1.25}>
                         <SoftBox
+                          surface="glyph"
                           width={42}
                           height={42}
                           borderRadius={2}
@@ -5153,6 +5158,7 @@ function TruckInventoryModal({ truck, onClose, onChanged }) {
                   >
                     <SoftBox display="flex" gap={1} alignItems="center">
                       <SoftBox
+                        surface="glyph"
                         width={44}
                         height={44}
                         borderRadius={2}

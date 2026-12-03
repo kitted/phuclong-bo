@@ -487,6 +487,7 @@ function SearchSelect({
               />
             ) : showProductImage || thumbnailUrl ? (
               <SoftBox
+                surface="glyph"
                 width={42}
                 height={42}
                 borderRadius={1.5}
@@ -1783,11 +1784,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
             sx={{ border: "1px solid #90caf9" }}
           >
             <SoftBox
+              surface="glyph"
               width={40}
               height={40}
               borderRadius={1.5}
               bgcolor="#1565c0"
-              color="#fff"
+              color="#1565c0"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -2445,11 +2447,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                             </Icon>
                           )}
                           <SoftBox
+                            surface="glyph"
                             width={38}
                             height={38}
                             borderRadius={1.5}
                             bgcolor={selected ? "#2e7d32" : "#eef2f6"}
-                            color={selected ? "#fff" : "#52606d"}
+                            color={selected ? "#2e7d32" : "#52606d"}
                             display="flex"
                             alignItems="center"
                             justifyContent="center"
@@ -2562,11 +2565,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                           />
                         ) : (
                           <SoftBox
+                            surface="glyph"
                             width={36}
                             height={36}
                             borderRadius={1.5}
                             bgcolor={item.product ? "#1976d2" : "#e9eff5"}
-                            color={item.product ? "#fff" : "#607d8b"}
+                            color={item.product ? "#1565c0" : "#607d8b"}
                             display="flex"
                             alignItems="center"
                             justifyContent="center"
@@ -2899,11 +2903,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                           />
                         ) : (
                           <SoftBox
+                            surface="glyph"
                             width={36}
                             height={36}
                             borderRadius={1.5}
                             bgcolor={gift.product ? "#2196f3" : "#e3f2fd"}
-                            color={gift.product ? "#fff" : "#1976d2"}
+                            color={gift.product ? "#1565c0" : "#1976d2"}
                             display="flex"
                             alignItems="center"
                             justifyContent="center"
@@ -3353,11 +3358,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                           </Icon>
                         )}
                         <SoftBox
+                          surface="glyph"
                           width={40}
                           height={40}
                           borderRadius={1.5}
                           bgcolor={selected ? option.color : "#eef2f6"}
-                          color={selected ? "#fff" : "#52606d"}
+                          color={selected ? option.color : "#52606d"}
                           display="flex"
                           alignItems="center"
                           justifyContent="center"
@@ -3473,11 +3479,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
               >
                 <SoftBox display="flex" alignItems="center" gap={1} mb={1}>
                   <SoftBox
+                    surface="glyph"
                     width={38}
                     height={38}
                     borderRadius={1.5}
                     bgcolor="#f57c00"
-                    color="#fff"
+                    color="#a54e00"
                     display="flex"
                     alignItems="center"
                     justifyContent="center"
@@ -3796,11 +3803,12 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                   sx={{ border: `2px solid ${paymentModePresentation.color}55` }}
                 >
                   <SoftBox
+                    surface="glyph"
                     width={42}
                     height={42}
                     borderRadius={1.5}
                     bgcolor={paymentModePresentation.color}
-                    color="#fff"
+                    color={paymentModePresentation.color}
                     display="flex"
                     alignItems="center"
                     justifyContent="center"

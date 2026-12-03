@@ -19,11 +19,12 @@ function ReportsBarChartItem({ color, icon, label, progress }) {
     <SoftBox width="100%">
       <SoftBox display="flex" alignItems="center" mb={2}>
         <SoftBox
+          surface="glyph"
           bgColor={icon.color}
           width="1.25rem"
           height="1.25rem"
           borderRadius="sm"
-          color="white"
+          color={icon.color}
           fontSize={size.xs}
           display="flex"
           justifyContent="center"

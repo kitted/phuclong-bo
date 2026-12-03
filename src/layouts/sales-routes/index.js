@@ -106,6 +106,7 @@ function SummaryCard({ icon, label, value, color }) {
     <Card sx={{ height: "100%", boxShadow: "none", border: "1px solid #e3e8ef" }}>
       <SoftBox p={1.5} display="flex" gap={1.25} alignItems="center">
         <SoftBox
+          surface="glyph"
           width={40}
           height={40}
           borderRadius={2}

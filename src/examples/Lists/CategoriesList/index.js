@@ -27,13 +27,14 @@ function CategoriesList({ title, categories }) {
     >
       <SoftBox display="flex" alignItems="center">
         <SoftBox
+          surface="glyph"
           display="grid"
           alignItems="center"
           justifyContent="center"
           bgColor={color}
           borderRadius="lg"
           shadow="md"
-          color="white"
+          color={color}
           width="2rem"
           height="2rem"
           mr={2}

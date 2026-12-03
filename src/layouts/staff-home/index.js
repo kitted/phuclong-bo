@@ -254,11 +254,12 @@ function PinnedQuickNote({ note }) {
       >
         <SoftBox display="flex" gap={1.25} alignItems="flex-start">
           <SoftBox
+            surface="glyph"
             width={42}
             height={42}
             borderRadius={2}
             bgcolor="#ffb300"
-            color="#fff"
+            color="#986200"
             display="flex"
             alignItems="center"
             justifyContent="center"

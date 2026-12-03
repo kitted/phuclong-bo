@@ -110,6 +110,7 @@ function ActionModal({ action, loading, onClose, onSubmit }) {
         <SoftBox display="flex" justifyContent="space-between" alignItems="flex-start" gap={1}>
           <SoftBox display="flex" gap={1} alignItems="center">
             <SoftBox
+              surface="glyph"
               width={44}
               height={44}
               borderRadius={2}
@@ -1203,6 +1204,7 @@ export default function WarehouseStockCheckPanel({ onChanged }) {
           >
             <SoftBox display="flex" gap={1.1} alignItems="center">
               <SoftBox
+                surface="glyph"
                 width={48}
                 height={48}
                 borderRadius={2}
@@ -1246,6 +1248,7 @@ export default function WarehouseStockCheckPanel({ onChanged }) {
             >
               <SoftBox display="flex" alignItems="center" gap={1} mb={{ xs: 0.45, sm: 1 }}>
                 <SoftBox
+                  surface="glyph"
                   width={40}
                   height={40}
                   borderRadius={2}
@@ -1280,6 +1283,7 @@ export default function WarehouseStockCheckPanel({ onChanged }) {
             >
               <SoftBox display="flex" alignItems="center" gap={1} mb={{ xs: 0.45, sm: 1 }}>
                 <SoftBox
+                  surface="glyph"
                   width={40}
                   height={40}
                   borderRadius={2}
@@ -1324,6 +1328,7 @@ export default function WarehouseStockCheckPanel({ onChanged }) {
             >
               <SoftBox display="flex" alignItems="center" gap={1} mb={{ xs: 0.45, sm: 1 }}>
                 <SoftBox
+                  surface="glyph"
                   width={40}
                   height={40}
                   borderRadius={2}
@@ -1370,6 +1375,7 @@ export default function WarehouseStockCheckPanel({ onChanged }) {
           >
             <SoftBox display="flex" gap={1} alignItems="center">
               <SoftBox
+                surface="glyph"
                 width={46}
                 height={46}
                 borderRadius={2}

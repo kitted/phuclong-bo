@@ -1,20 +1,11 @@
-function defaultItemIconBox(theme, ownerState) {
-  const { functions, palette, borders } = theme;
-  const { color } = ownerState;
-
-  const { pxToRem, rgba } = functions;
-  const { gradients } = palette;
-  const { borderRadius } = borders;
+function defaultItemIconBox(theme) {
+  const { pxToRem } = theme.functions;
 
   return {
     display: "grid",
     placeItems: "center",
     width: pxToRem(48),
     height: pxToRem(48),
-    borderRadius: borderRadius.md,
-    backgroundColor: gradients[color]
-      ? rgba(gradients[color].main, 0.03)
-      : rgba(gradients.info.main, 0.03),
   };
 }
 
