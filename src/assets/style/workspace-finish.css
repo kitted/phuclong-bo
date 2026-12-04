@@ -107,7 +107,7 @@
   }
 
   body
-    :is(.MuiAutocomplete-option.Mui-focused, .MuiAutocomplete-option.Mui-focusVisible, .MuiMenuItem-root:hover, .bo-select__option--is-focused) {
+    :is(.MuiAutocomplete-option.Mui-focused, .MuiAutocomplete-option.Mui-focusVisible, .MuiMenuItem-root:hover, .MuiMenuItem-root.Mui-focusVisible, .bo-select__option--is-focused) {
     background: var(--bo-finish-option-active);
   }
 

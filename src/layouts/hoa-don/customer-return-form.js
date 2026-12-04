@@ -74,7 +74,6 @@ export function InvoiceBusinessTypeSwitch({ value, onChange }) {
       title: "Bán hàng",
       description: "Xuất hàng và ghi nhận thanh toán",
       color: "#1976d2",
-      background: "#eaf3ff",
     },
     {
       value: "CUSTOMER_RETURN",
@@ -82,7 +81,6 @@ export function InvoiceBusinessTypeSwitch({ value, onChange }) {
       title: "Hoàn hàng khách",
       description: "Nhận hàng về xe, trừ nợ hoặc hoàn tiền",
       color: "#ed6c02",
-      background: "#fff4e5",
     },
   ];
   return (
@@ -94,17 +92,14 @@ export function InvoiceBusinessTypeSwitch({ value, onChange }) {
             key={option.value}
             component="button"
             type="button"
+            className="bo-glass-control"
+            aria-pressed={active}
+            style={{ "--bo-selection-color": option.color }}
             onClick={() => onChange(option.value)}
             p={{ xs: 1.25, sm: 1.5 }}
             borderRadius={2}
             textAlign="left"
-            sx={{
-              cursor: "pointer",
-              border: `2px solid ${active ? option.color : "#e1e5eb"}`,
-              bgcolor: active ? option.background : "#fff",
-              color: active ? option.color : "#344054",
-              transition: "all .16s ease",
-            }}
+            sx={{ cursor: "pointer", color: "var(--bo-ink)" }}
           >
             <SoftBox display="flex" alignItems="center" gap={1}>
               <Icon sx={{ fontSize: 25 }}>{option.icon}</Icon>
@@ -563,8 +558,7 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
           display="flex"
           justifyContent="space-between"
           alignItems="center"
-          bgcolor="#fff"
-          sx={{ borderBottom: "1px solid #e5e7eb" }}
+          sx={{ borderBottom: "1px solid var(--bo-line)" }}
         >
           <SoftBox>
             <SoftTypography variant="h5" fontWeight="bold">
@@ -574,7 +568,7 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
               Không cần tìm hóa đơn cũ · giá nhận hoàn được nhập linh hoạt
             </SoftTypography>
           </SoftBox>
-          <IconButton onClick={onClose} disabled={submitting}>
+          <IconButton onClick={onClose} disabled={submitting} aria-label="Đóng cửa sổ hoàn hàng">
             <Icon>close</Icon>
           </IconButton>
         </SoftBox>
@@ -716,16 +710,22 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
                         display="flex"
                         justifyContent="space-between"
                         alignItems="center"
+                        gap={1}
                         mb={1.25}
                       >
-                        <SoftBox display="flex" alignItems="center" gap={1}>
+                        <SoftBox display="flex" alignItems="center" gap={1} minWidth={0}>
                           <EntityThumbnail entity={item.product || {}} size={40} />
                           <SoftBox>
                             <SoftTypography variant="button" color="warning" fontWeight="bold">
                               SẢN PHẨM HOÀN #{index + 1}
                             </SoftTypography>
                             {item.product?.name && (
-                              <SoftTypography variant="caption" color="text" display="block">
+                              <SoftTypography
+                                variant="caption"
+                                color="text"
+                                display="block"
+                                sx={{ overflowWrap: "anywhere" }}
+                              >
                                 {item.product.name}
                               </SoftTypography>
                             )}
@@ -735,6 +735,8 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
                           <IconButton
                             color="error"
                             size="small"
+                            sx={{ flexShrink: 0, width: 44, height: 44 }}
+                            aria-label={`Xóa hàng hoàn dòng ${index + 1}`}
                             onClick={() =>
                               setItems((current) =>
                                 current.filter((_, itemIndex) => itemIndex !== index)
@@ -1193,7 +1195,7 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
                   </SoftBox>
                 </SoftBox>
               ))}
-              <SoftBox mt={2} p={2} borderRadius={2} bgcolor="#fff4e5">
+              <SoftBox mt={2} p={2} surface="glass" className="bo-warning-surface">
                 <SummaryRow
                   label="Tổng giá trị hoàn"
                   value={confirmedReturnAmount}
@@ -1210,7 +1212,7 @@ export default function CustomerReturnModal({ open, onClose, onCreated, onSwitch
                 />
               </SoftBox>
               {note.trim() && (
-                <SoftBox mt={1.5} p={1.5} borderRadius={1.5} bgcolor="#fff8e1">
+                <SoftBox mt={1.5} p={1.5} surface="glass" className="bo-warning-surface">
                   <SoftTypography variant="caption" color="text" display="block">
                     Ghi chú
                   </SoftTypography>

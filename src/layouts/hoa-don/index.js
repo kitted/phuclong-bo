@@ -36,6 +36,7 @@ import { downloadBlob } from "utils/excel";
 import { mergeUniqueItems } from "utils/infiniteList";
 import CustomerReturnModal, { InvoiceBusinessTypeSwitch } from "./customer-return-form";
 import EntityThumbnail from "components/EntityThumbnail";
+import WorkspaceGlyph from "components/WorkspaceGlyph";
 import { formatBusinessDateTime, toBusinessDateTime, vietnamToday } from "utils/businessDate";
 
 const money = (value = 0) =>
@@ -113,6 +114,16 @@ const shortDate = (value) =>
       })
     : "—";
 const numberText = (value) => new Intl.NumberFormat("vi-VN").format(Number(value) || 0);
+const quantityActionsSx = {
+  width: "100%",
+  maxWidth: 230,
+  minWidth: 0,
+  display: "grid",
+  gridTemplateColumns: "44px minmax(0, 1fr) 44px 44px",
+  gap: 0.5,
+  alignItems: "center",
+  "& > .MuiIconButton-root": { width: 44, height: 44, p: 0 },
+};
 const moneyValue = (value) => Number(String(value || "").replace(/[^0-9]/g, "")) || 0;
 const titleCaseName = (value = "") =>
   String(value)
@@ -1504,7 +1515,7 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
               ))}
             </SoftBox>
 
-            <SoftBox mt={2} p={1.5} borderRadius={1.5} bgcolor="#fff8e1">
+            <SoftBox mt={2} p={1.5} surface="glass" className="bo-warning-surface">
               <SoftTypography variant="caption" color="text" display="block">
                 Ghi chú hóa đơn
               </SoftTypography>
@@ -1749,13 +1760,15 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
           position={{ xs: "sticky", md: "static" }}
           top={0}
           zIndex={5}
-          bgcolor="background.paper"
           px={{ xs: 2, md: 0 }}
           py={{ xs: 1.5, md: 0 }}
           display="flex"
           justifyContent="space-between"
           alignItems="center"
-          sx={{ borderBottom: { xs: "1px solid #eee", md: "none" } }}
+          sx={{
+            background: { xs: "var(--bo-table-head)", md: "none" },
+            borderBottom: { xs: "1px solid var(--bo-line)", md: "none" },
+          }}
         >
           <SoftBox>
             <SoftTypography variant="h5" fontWeight="bold">
@@ -1767,7 +1780,7 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
               </SoftTypography>
             )}
           </SoftBox>
-          <IconButton onClick={onClose}>
+          <IconButton onClick={onClose} aria-label="Đóng cửa sổ tạo hóa đơn">
             <Icon>close</Icon>
           </IconButton>
         </SoftBox>
@@ -1911,15 +1924,18 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
               />
               <Grid
                 container
-                spacing={2}
+                spacing={1.25}
                 mt={0}
-                p={{ xs: 1, sm: 1.5 }}
+                p={{ xs: 1.25, sm: 1.5 }}
                 sx={{
-                  ml: "0 !important",
-                  width: "100% !important",
-                  bgcolor: "#f8fbff",
-                  border: "1px solid #d6e9fb",
-                  borderRadius: 2,
+                  ml: 0,
+                  width: "100%",
+                  color: "var(--bo-ink)",
+                  background: "var(--bo-card-tint, var(--bo-surface))",
+                  border: "1px solid var(--bo-line)",
+                  borderRadius: "var(--bo-radius-panel)",
+                  boxShadow: "var(--bo-panel-depth)",
+                  "& > .MuiGrid-item": { minWidth: 0 },
                 }}
               >
                 <Grid item xs={12}>
@@ -1927,16 +1943,14 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                     Chọn loại khách hàng
                   </SoftTypography>
                   <SoftBox
-                    display="flex"
+                    role="group"
+                    aria-label="Chọn loại khách hàng"
+                    display="grid"
                     gap={1}
                     mt={0.75}
                     pb={0.5}
                     sx={{
-                      overflowX: "auto",
-                      scrollSnapType: "x mandatory",
-                      WebkitOverflowScrolling: "touch",
-                      scrollbarWidth: "none",
-                      "&::-webkit-scrollbar": { display: "none" },
+                      gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(3, minmax(0, 1fr))" },
                     }}
                   >
                     {[
@@ -1946,7 +1960,6 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                         subtitle: "Tìm trong danh sách khách hàng",
                         icon: "person_search",
                         color: "#1565c0",
-                        background: "#e7f3ff",
                       },
                       {
                         value: "NEW",
@@ -1954,15 +1967,13 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                         subtitle: "Chỉ bắt buộc nhập tên",
                         icon: "person_add",
                         color: "#7b1fa2",
-                        background: "#f3e5f5",
                       },
                       {
                         value: "WALK_IN",
                         title: "Khách lẻ",
                         subtitle: "Không tạo hồ sơ, phải trả đủ",
                         icon: "person_outline",
-                        color: "#616161",
-                        background: "#f5f5f5",
+                        color: "#607d8b",
                       },
                     ].map((option) => {
                       const selected = customerMode === option.value;
@@ -1971,6 +1982,9 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                           key={option.value}
                           component="button"
                           type="button"
+                          aria-pressed={selected}
+                          className="bo-glass-control"
+                          style={{ "--bo-selection-color": option.color }}
                           onClick={() => {
                             setCustomerMode(option.value);
                             setCustomer(null);
@@ -1991,24 +2005,20 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                           }}
                           p={1.25}
                           textAlign="left"
-                          sx={{
-                            minWidth: { xs: 210, md: 0 },
-                            flex: { md: 1 },
-                            scrollSnapAlign: "start",
-                            border: selected ? `2px solid ${option.color}` : "1px solid #dfe3e8",
-                            borderRadius: 2,
-                            background: selected ? option.background : "#fff",
-                            cursor: "pointer",
-                            transition: "all .16s ease",
-                          }}
+                          sx={{ minWidth: 0, cursor: "pointer" }}
                         >
                           <SoftBox display="flex" alignItems="center" gap={1}>
-                            <Icon sx={{ color: option.color }}>{option.icon}</Icon>
-                            <SoftBox>
+                            <WorkspaceGlyph color={option.color}>{option.icon}</WorkspaceGlyph>
+                            <SoftBox minWidth={0} sx={{ overflowWrap: "anywhere" }}>
                               <SoftTypography variant="button" fontWeight="bold" display="block">
                                 {option.title}
                               </SoftTypography>
-                              <SoftTypography variant="caption" color="text">
+                              <SoftTypography
+                                variant="caption"
+                                color="text"
+                                display="block"
+                                sx={{ lineHeight: 1.35 }}
+                              >
                                 {option.subtitle}
                               </SoftTypography>
                             </SoftBox>
@@ -2545,14 +2555,10 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                   alignItems={{ xs: "stretch", sm: "center" }}
                   mb={1.5}
                   p={{ xs: 1.5, sm: 1.5 }}
-                  sx={{
-                    border: item.product ? "2px solid #ffb74d" : "2px dashed #d7b98e",
-                    borderRadius: 2,
-                    bgcolor: item.product ? "#fffaf2" : "#fff",
-                    boxShadow: item.product ? "0 5px 16px rgba(230,81,0,.1)" : "none",
-                  }}
+                  surface="glass"
+                  className={item.product ? "bo-warning-surface" : undefined}
                 >
-                  <SoftBox sx={{ flex: 3 }}>
+                  <SoftBox sx={{ flex: 3, minWidth: 0 }}>
                     {!isAdmin && (
                       <SoftBox display="flex" alignItems="center" gap={1} mb={1}>
                         {item.product?.imageUrl ? (
@@ -2668,9 +2674,8 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                           mt={0.75}
                           px={1.25}
                           py={0.9}
-                          borderRadius={1.5}
-                          bgcolor="#fff3e0"
-                          sx={{ border: "1px solid #ffb74d" }}
+                          surface="glass"
+                          className="bo-warning-surface"
                         >
                           <SoftTypography variant="caption" color="warning" fontWeight="bold">
                             Bán vượt tồn {numberText(Math.abs(remainingStockFor(item.product)))}{" "}
@@ -2762,11 +2767,11 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                       </SoftBox>
                     )}
                   </SoftBox>
-                  <SoftBox sx={{ width: { xs: "100%", sm: 250 }, flexShrink: 0 }}>
+                  <SoftBox sx={{ width: { xs: "100%", sm: 230 }, flexShrink: 0 }}>
                     <SoftTypography variant="caption" fontWeight="bold" display="block" mb={0.5}>
                       Số lượng
                     </SoftTypography>
-                    <SoftBox display="flex" alignItems="center" gap={0.75}>
+                    <SoftBox sx={quantityActionsSx}>
                       <IconButton
                         disabled={Number(item.qty || 1) <= 1}
                         onClick={() =>
@@ -2780,7 +2785,7 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                       >
                         <Icon>remove</Icon>
                       </IconButton>
-                      <SoftBox sx={{ width: 74, flexShrink: 0 }}>
+                      <SoftBox minWidth={0}>
                         <SoftInput
                           type="number"
                           inputProps={{
@@ -2809,6 +2814,7 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                         <Icon>add</Icon>
                       </IconButton>
                       <IconButton
+                        aria-label={`Xóa sản phẩm dòng ${index + 1}`}
                         onClick={() => setItems((current) => current.filter((_, i) => i !== index))}
                         sx={{ bgcolor: "#ffebee", flexShrink: 0 }}
                       >
@@ -3013,24 +3019,11 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                         </SoftTypography>
                       )}
                     </SoftBox>
-                    <SoftBox
-                      display="flex"
-                      gap={1}
-                      alignItems="center"
-                      justifyContent={{ xs: "flex-start", sm: "flex-end" }}
-                      sx={{
-                        width: { xs: "100%", sm: isAdmin ? 300 : 230 },
-                        minWidth: { sm: isAdmin ? 300 : 230 },
-                        flexShrink: 0,
-                      }}
-                    >
+                    <SoftBox sx={{ ...quantityActionsSx, flexShrink: 0, alignSelf: "flex-start" }}>
                       <SoftTypography
                         variant="caption"
                         fontWeight={isAdmin ? "bold" : "regular"}
-                        sx={{
-                          display: { xs: "block", sm: isAdmin ? "block" : "none" },
-                          minWidth: isAdmin ? 52 : 65,
-                        }}
+                        sx={{ gridColumn: "1 / -1" }}
                       >
                         Số lượng
                       </SoftTypography>
@@ -3049,7 +3042,7 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                       >
                         <Icon>remove</Icon>
                       </IconButton>
-                      <SoftBox width={72} minWidth={72} flexShrink={0}>
+                      <SoftBox minWidth={0}>
                         <SoftInput
                           type="number"
                           value={gift.qty}
@@ -3088,6 +3081,7 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                         <Icon>add</Icon>
                       </IconButton>
                       <IconButton
+                        aria-label={`Xóa quà tặng dòng ${index + 1}`}
                         disabled={Boolean(gift.manualPromotionCode)}
                         onClick={() =>
                           setGifts((current) =>
@@ -3470,12 +3464,8 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
               <SoftBox
                 mt={1.5}
                 p={{ xs: 1.5, sm: 2 }}
-                borderRadius={2}
-                bgcolor="#fff8e1"
-                sx={{
-                  border: "2px solid #ffb300",
-                  boxShadow: "0 6px 18px rgba(255,179,0,.14)",
-                }}
+                surface="glass"
+                className="bo-warning-surface"
               >
                 <SoftBox display="flex" alignItems="center" gap={1} mb={1}>
                   <SoftBox
@@ -3747,13 +3737,15 @@ export function CreateInvoiceModal({ open, onClose, onCreated, initialNewCustome
                     <SoftBox
                       key={label}
                       display="grid"
+                      surface={finalDebt ? "glass" : undefined}
+                      className={finalDebt ? "bo-warning-surface" : undefined}
                       sx={{
                         gridTemplateColumns: {
                           xs: isAdmin ? "minmax(0, 1fr) 56px 116px" : "minmax(0, 1fr) 62px 132px",
                           sm: isAdmin ? "minmax(0, 1fr) 60px 132px" : "minmax(0, 1fr) 100px 190px",
                         },
                         borderBottom: index < 6 ? "1px solid #c7cdd4" : 0,
-                        bgcolor: finalDebt ? "#fff7ed" : "#fff",
+                        bgcolor: finalDebt ? undefined : "#fff",
                       }}
                     >
                       <SoftTypography

@@ -10,6 +10,8 @@
       0 5px 12px #234e7b24, 0 14px 30px #2a577c26;
     --bo-popup-depth: inset 0 0 0 1px var(--bo-panel-edge), 0 20px 65px #142b4952;
     --bo-backdrop-tint: #19304d50;
+    --bo-warning-tint: linear-gradient(145deg, #fffaf1ed, #fff0d3d9 57%, #ebcb927d);
+    --bo-warning-edge: #bc864564;
   }
 
   :root[data-bo-theme="dark"] {
@@ -24,6 +26,8 @@
     --bo-popup-depth: inset 0 1px 2px #badbff67, inset 0 0 0 1px var(--bo-panel-edge),
       0 20px 65px #0008;
     --bo-backdrop-tint: #07111eb0;
+    --bo-warning-tint: linear-gradient(145deg, #57432fe6, #413526e6 57%, #332c29db);
+    --bo-warning-edge: #c4966270;
   }
 
   body
@@ -40,6 +44,11 @@
 
   body :is(.MuiCard-root, [data-bo-panel]) {
     background-color: transparent;
+  }
+
+  body [data-bo-panel].bo-warning-surface {
+    --bo-local-fill: var(--bo-warning-tint);
+    --bo-local-depth: inset 0 0 0 1px var(--bo-warning-edge), 0 6px 16px #32241421;
   }
 
   body

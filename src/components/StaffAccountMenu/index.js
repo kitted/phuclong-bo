@@ -10,6 +10,23 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "redux/slice/authSlice";
 import { useWorkspaceAppearance } from "components/WorkspaceAppearance";
 
+const menuTextSx =
+  (danger = false) =>
+  (theme) => {
+    const dark = theme.palette.mode === "dark";
+    return {
+      color: danger ? (dark ? "#ffb5be" : "#a42132") : theme.palette.text.primary,
+      "& .MuiListItemIcon-root": { color: "inherit" },
+      "& .MuiListItemText-root": { whiteSpace: "normal" },
+      ...(danger && {
+        "&.MuiMenuItem-root": {
+          background: dark ? "#402e3f" : "#fff0f2",
+          "&:hover, &.Mui-focusVisible": { background: dark ? "#513548" : "#ffdde4" },
+        },
+      }),
+    };
+  };
+
 export default function StaffAccountMenu() {
   const [anchor, setAnchor] = useState(null);
   const dispatch = useDispatch();
@@ -32,6 +49,8 @@ export default function StaffAccountMenu() {
         onClick={(event) => setAnchor(event.currentTarget)}
         sx={{ bgcolor: "#f0f2f5" }}
         aria-label="Mở menu tài khoản"
+        aria-haspopup="menu"
+        aria-expanded={Boolean(anchor)}
       >
         <Icon>account_circle</Icon>
       </IconButton>
@@ -43,27 +62,25 @@ export default function StaffAccountMenu() {
         transformOrigin={{ vertical: "top", horizontal: "right" }}
         PaperProps={{ sx: { minWidth: 210, mt: 1, borderRadius: 2 } }}
       >
-        <MenuItem onClick={toggleMode}>
+        <MenuItem onClick={toggleMode} sx={menuTextSx()}>
           <ListItemIcon>
             <Icon fontSize="small">{mode === "dark" ? "light_mode" : "dark_mode"}</Icon>
           </ListItemIcon>
-          <ListItemText>
+          <ListItemText disableTypography>
             {mode === "dark" ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
           </ListItemText>
         </MenuItem>
-        <MenuItem onClick={changePassword}>
+        <MenuItem onClick={changePassword} sx={menuTextSx()}>
           <ListItemIcon>
             <Icon fontSize="small">lock_reset</Icon>
           </ListItemIcon>
-          <ListItemText>Đổi mật khẩu</ListItemText>
+          <ListItemText disableTypography>Đổi mật khẩu</ListItemText>
         </MenuItem>
-        <MenuItem onClick={signOut} sx={{ color: "#c62828" }}>
+        <MenuItem onClick={signOut} sx={menuTextSx(true)}>
           <ListItemIcon>
-            <Icon fontSize="small" sx={{ color: "#c62828" }}>
-              logout
-            </Icon>
+            <Icon fontSize="small">logout</Icon>
           </ListItemIcon>
-          <ListItemText>Đăng xuất</ListItemText>
+          <ListItemText disableTypography>Đăng xuất</ListItemText>
         </MenuItem>
       </Menu>
     </>
